@@ -1,0 +1,560 @@
+🔮 Project Blueprint
+Project Name - ZawJiMystic
+
+Phase 1 (MVP)
+
+ရည်ရွယ်ချက်
+
+User က
+
+နာမည်
+မွေးသက္ကရာဇ်
+
+ထည့်လိုက်တာနဲ့
+
+နေ့စဉ် ဗေဒင်ဖတ်ချက် ရလာမယ်။
+
+Login မလို
+
+Database မလို
+
+History မလို
+
+User Flow
+Home
+
+↓
+
+Enter Information
+
+↓
+
+Calculate
+
+↓
+
+Loading (2 sec)
+
+↓
+
+Daily Reading
+
+↓
+
+Share
+
+Home Page
+🔮 Logo
+
+ZawJiMystic Daily
+
+"ဗေဒင်ဟောရန်"
+
+↓
+
+စတင်မည်
+
+အောက်မှာ
+
+Tarot
+Numerology
+Myanmar Astrology
+
+ဆိုတဲ့ icon ၃ခု
+
+Input Page
+
+လိုအပ်တာ
+
+အမည်
+
+____________
+
+English Name (optional)
+
+____________
+
+မွေးနေ့
+
+[ DD ]
+
+မွေးလ
+
+[ MM ]
+
+မွေးနှစ်
+
+[ YYYY ]
+
+ကျား / မ (optional)
+
+[ဟောမည်]
+Calculate Logic
+
+User Click
+
+↓
+
+Validation
+
+↓
+
+Life Path Number
+
+↓
+
+Today's Number
+
+↓
+
+Lucky Number
+
+↓
+
+Lucky Color
+
+↓
+
+Tarot Card
+
+↓
+
+Reading Engine
+
+↓
+
+Output
+
+Core Engine
+
+Engine ကို
+
+Module ၆ခု ခွဲမယ်။
+
+Input Module
+
+↓
+
+Numerology Module
+
+↓
+
+Name Numerology Module
+
+↓
+
+Tarot Module
+
+↓
+
+Myanmar Astrology Module
+
+↓
+
+Reading Generator
+Numerology Module
+
+Input
+
+14/07/1998
+
+↓
+
+Calculate
+
+1+4+0+7+1+9+9+8
+
+=
+
+39
+
+=
+
+3+9
+
+=
+
+12
+
+=
+
+3
+
+Output
+
+Life Path = 3
+
+Today's Number
+
+Today's Date
+
+14/7/2026
+
+↓
+
+1+4+7+2+0+2+6
+
+↓
+
+22
+
+↓
+
+4
+
+Personal Day
+
+Life Path
+
++
+
+Today's Number
+
+↓
+
+Result
+Tarot Module
+
+Database
+
+78 Cards
+
+Card
+
+Name
+
+Meaning
+
+Love
+
+Career
+
+Money
+
+Health
+
+Advice
+
+Random
+
+↓
+
+Today's Card
+
+Name Numerology Module
+
+Input
+
+English Name (optional)
+
+e.g. Aung Thurein Tun
+
+↓
+
+Pythagorean Chart
+
+A=1 B=2 C=3 D=4 E=5 F=6 G=7 H=8 I=9
+J=1 K=2 L=3 M=4 N=5 O=6 P=7 Q=8 R=9
+S=1 T=2 U=3 V=4 W=5 X=6 Y=7 Z=8
+
+↓
+
+Calculate
+
+Expression Number   (Full name — letters အားလုံး)
+
+Soul Urge Number    (Vowels — A E I O U သာ)
+
+Personality Number  (Consonants သာ)
+
+Name Number         (First name သာ)
+
+↓
+
+Reduce to single digit (Master Numbers 11, 22, 33 ကိုမလျှော့)
+
+↓
+
+Output
+
+Expression  = ?
+Soul Urge   = ?
+Personality = ?
+Name Number = ?
+
+ဥပမာ — Aung Thurein Tun
+
+Expression  = 4  (Practical, hardworking)
+Soul Urge   = 6  (Love, family, caring)
+Personality = 7  (Analytical, spiritual)
+Name Number = 7  (Lucky number for name)
+
+Myanmar Astrology Module
+
+Input
+
+Birthday
+
+↓
+
+Calculate
+
+Week Day
+
+↓
+
+Planet
+
+↓
+
+Mahabote
+
+↓
+
+Direction
+
+↓
+
+Lucky Color
+Reading Generator
+
+Input
+
+Life Path
+
+Today's Number
+
+Tarot
+
+Week Day
+
+Mahabote
+
+Expression Number
+
+↓
+
+Combine
+
+↓
+
+Reading
+
+ဥပမာ
+
+ဒီနေ့ စိတ်ဖိစီးမှုနည်းစေဖို့ အလုပ်တွေကို ဦးစားပေးအစီအစဉ်နဲ့ လုပ်ပါ။ ဆက်သွယ်ရေးပိုင်းမှာ အဆင်ပြေနိုင်ပြီး အခွင့်အရေးသစ်တွေကို သတိထားကြည့်ပါ။
+Result Page
+Header
+မင်္ဂလာပါ
+
+Aung Aung
+Score
+Love
+
+⭐⭐⭐⭐☆
+
+Career
+
+⭐⭐⭐⭐⭐
+
+Money
+
+⭐⭐⭐☆☆
+
+Health
+
+⭐⭐⭐⭐☆
+
+Luck
+
+⭐⭐⭐⭐☆
+Lucky
+Lucky Number
+
+7
+
+Lucky Color
+
+Green
+
+Lucky Time
+
+9AM
+
+Lucky Direction
+
+East
+Tarot
+THE STAR
+
+Meaning
+
+...
+
+Advice
+
+...
+Numerology
+Life Path
+
+3
+
+Today's Number
+
+4
+
+Personal Day
+
+7
+Name Numerology
+(English Name ထည့်မှ ပေါ်မယ်)
+
+Expression Number
+
+4
+
+Soul Urge Number
+
+6
+
+Personality Number
+
+7
+
+Name Number
+
+7
+Myanmar Astrology
+နေ့နံ
+
+အင်္ဂါ
+
+မဟာဘုတ်
+
+အဓိပတိ
+
+ရာသီ
+
+...
+Today's Reading
+
+Paragraph
+
+Today's Advice
+✔ ရေများများသောက်ပါ
+
+✔ ငွေမဖြုန်းပါ
+
+✔ မိသားစုကိုအချိန်ပေးပါ
+Quote
+"ဒီနေ့ရဲ့ စိတ်ထားက မနက်ဖြန်ရဲ့ ရလဒ်ကို ပုံဖော်ပေးတယ်။"
+Share Button
+
+Facebook
+
+Telegram
+
+Copy Link
+
+Folder Structure
+project/
+
+│
+
+├── data/
+
+│      tarot.json
+
+│      numerology.json
+
+│      nameNumerology.json
+
+│      colors.json
+
+│      advice.json
+
+│      quotes.json
+
+│      astrology.json
+
+│
+
+├── engine/
+
+│      numerology.js
+
+│      nameNumerology.js
+
+│      tarot.js
+
+│      astrology.js
+
+│      reading.js
+
+│      score.js
+
+│
+
+├── pages/
+
+│      index
+
+│      result
+
+│
+
+├── components/
+
+│      Form
+
+│      Card
+
+│      Score
+
+│      Tarot
+
+│      Lucky
+
+│
+
+└── assets/
+Future Phase
+
+✔ Login
+
+✔ Save History
+
+✔ Weekly Reading
+
+✔ Monthly Reading
+
+✔ AI Chat
+
+✔ Premium
+
+✔ Notification
+
+✔ PDF Report
+
+Architecture (Simple)
+          User
+            │
+            ▼
+      Input Form
+            │
+            ▼
+     Validation Layer
+            │
+            ▼
+ ┌──────────────────────────┐
+ │ Numerology Engine        │
+ │ Name Numerology Engine   │
+ │ Tarot Engine             │
+ │ Myanmar Astrology        │
+ └──────────────────────────┘
+            │
+            ▼
+    Reading Generator
+            │
+            ▼
+     Daily Result UI

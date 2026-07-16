@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZawJiMystic — ဖတ်ချက် ရလဒ်</title>
+  <meta name="description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဖတ်ချက် ရလဒ်">
+  <meta property="og:title" content="ZawJiMystic — ဖတ်ချက် ရလဒ်">
+  <meta property="og:description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဖတ်ချက် ရလဒ်">
+  <meta property="og:image" content="assets/images/logo/android-chrome-512x512.png">
+  <meta property="og:type" content="website">
+
+  <!-- Myanmar Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/result.css">
+
+  <!-- Favicon & App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16x16.png">
+  <link rel="manifest" href="assets/images/logo/site.webmanifest">
+  <meta name="theme-color" content="#0d0221">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" aria-label="ထိပ်ဆုံး လမ်းညွှန်">
+    <a href="index.html" class="nav-back" aria-label="ပြန်သွားပါ">← နောက်သို့</a>
+    <span class="nav-logo">
+      <img src="assets/images/logo/favicon-32x32.png" alt="" width="20" height="20">
+      ZawJiMystic
+    </span>
+  </nav>
+
+  <!-- Error Banner -->
+  <div id="error-banner" class="error-banner error-banner--global" hidden role="alert" aria-live="assertive">
+    တစ်ခုခု မှားယွင်းနေပါသည်။ ကျေးဇူးပြု၍ <a href="index.html">ပြန်လည်ကြိုးစားကြည့်ပါ</a>။
+  </div>
+
+  <!-- Main Result Container -->
+  <main class="container" id="result-container">
+
+    <!-- 1. Header Section -->
+    <section id="section-header" class="result-section result-section--header" aria-label="နှုတ်ဆက်ခြင်း">
+      <!-- Populated by result.js -->
+    </section>
+
+    <!-- Overall Summary Section -->
+    <section id="section-summary" class="result-section result-section--summary" aria-label="ခြုံငုံသုံးသပ်ချက်">
+      <!-- Populated by result.js via Summary.js component -->
+    </section>
+
+    <!-- Today's Reading Section (combined prophecy — shown first) -->
+    <section id="section-reading" class="result-section result-section--reading" aria-label="ဒီနေ့ ဖတ်ချက်">
+      <!-- Populated by result.js -->
+    </section>
+
+    <!-- Category-based Prediction Section -->
+    <section id="section-prediction" class="result-section result-section--prediction" aria-label="အမျိုးအစားအလိုက် ဟောကိန်း">
+      <!-- Populated by result.js via Prediction.js component -->
+    </section>
+
+    <!-- Good For Today / Things to Avoid Section -->
+    <section id="section-activities" class="result-section result-section--activities" aria-label="ဒီနေ့အတွက် လမ်းညွှန်ချက်">
+      <!-- Populated by result.js via Activities.js component -->
+    </section>
+
+    <!-- Today's Advice Section -->
+    <section id="section-advice" class="result-section result-section--advice" aria-label="ဒီနေ့ လုပ်ဆောင်ချက်">
+      <!-- Populated by result.js -->
+    </section>
+
+    <!-- Quote Section -->
+    <section id="section-quote" class="result-section result-section--quote" aria-label="ဒီနေ့ ဆိုရိုး">
+      <!-- Populated by result.js -->
+    </section>
+
+    <!-- Breakdown (collapsed by default) — Score / Lucky / Tarot / Numerology / Astrology -->
+    <details id="section-breakdown" class="result-breakdown">
+      <summary class="result-breakdown__summary">အသေးစိတ် ဟောကိန်း အချက်အလက်များ ကြည့်ရန် 🔍</summary>
+
+      <!-- Score Section -->
+      <section id="section-scores" class="result-section result-section--scores" aria-label="ကြယ်ပွင့် ရမှတ်">
+        <!-- Populated by result.js via Score.js component -->
+      </section>
+
+      <!-- Energy Meter Section -->
+      <section id="section-energy" class="result-section result-section--energy" aria-label="စွမ်းအင် မီတာ">
+        <!-- Populated by result.js via Energy.js component -->
+      </section>
+
+      <!-- Lucky Section -->
+      <section id="section-lucky" class="result-section result-section--lucky" aria-label="ကံကောင်းသော အချက်များ">
+        <!-- Populated by result.js via Lucky.js component -->
+      </section>
+
+      <!-- Daily Timeline Section -->
+      <section id="section-timeline" class="result-section result-section--timeline" aria-label="တစ်နေ့တာ အချိန်ဇယား">
+        <!-- Populated by result.js via Timeline.js component -->
+      </section>
+
+      <!-- Tarot Section -->
+      <section id="section-tarot" class="result-section result-section--tarot" aria-label="ဒီနေ့ Tarot ကတ်">
+        <!-- Populated by result.js via Tarot.js + Card.js components -->
+      </section>
+
+      <!-- Numerology Section -->
+      <section id="section-numerology" class="result-section result-section--numerology" aria-label="Numerology ဂဏန်းများ">
+        <!-- Populated by result.js -->
+      </section>
+
+      <!-- Name Numerology Section (conditional — only if English name provided) -->
+      <section id="section-name-numerology" class="result-section result-section--name-numerology" aria-label="Name Numerology" hidden>
+        <!-- Populated by result.js if englishName exists -->
+      </section>
+
+      <!-- Myanmar Astrology Section -->
+      <section id="section-astrology" class="result-section result-section--astrology" aria-label="မြန်မာ ဗေဒင်">
+        <!-- Populated by result.js -->
+      </section>
+    </details>
+
+    <!-- Share Section -->
+    <section id="section-share" class="result-section result-section--share" aria-label="မျှဝေရန်">
+      <!-- Populated by result.js -->
+    </section>
+
+  </main>
+
+  <!-- Script -->
+  <script type="module" src="pages/result.js"></script>
+</body>
+</html>

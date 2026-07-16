@@ -1,0 +1,642 @@
+/* =============================================================
+   result.css — Result Page Styles
+   ============================================================= */
+
+/* ── Result Container ── */
+#result-container {
+  padding: var(--space-lg) var(--space-md);
+  padding-bottom: var(--space-3xl);
+}
+
+/* ── Result Sections ── */
+.result-section {
+  margin-bottom: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-lg);
+  backdrop-filter: blur(8px);
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Overall Summary Section ── */
+.result-section--summary {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(157, 78, 221, 0.05));
+  border-color: var(--border-color-strong);
+}
+
+.summary-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: var(--text-lg);
+}
+
+.summary-score__value {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-theme {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.summary-meta {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.summary-meta__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-meta__label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.summary-meta__value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── Category Prediction Section ── */
+.prediction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.prediction-card {
+  background: var(--bg-card-alt, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-md);
+}
+
+.prediction-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prediction-card__text {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* ── Energy Meter Section ── */
+.energy-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.energy-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 44px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.energy-row__label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.energy-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.energy-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: 999px;
+}
+
+.energy-row__percent {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ── Daily Timeline Section ── */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.timeline-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-sm);
+}
+
+.timeline-row__label {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Good For Today / Things to Avoid Section ── */
+.activities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 480px) {
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.activities-col__title {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-xs);
+  color: var(--text-primary);
+}
+
+.activities-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.activities-list li {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding-left: var(--space-sm);
+  border-left: 2px solid var(--border-color);
+}
+
+.activities-col--good .activities-list li {
+  border-left-color: #4ade80;
+}
+
+.activities-col--avoid .activities-list li {
+  border-left-color: #f87171;
+}
+
+/* ── Breakdown (collapsible) ── */
+.result-breakdown {
+  margin-bottom: var(--space-lg);
+}
+
+.result-breakdown[open] .result-breakdown__summary {
+  margin-bottom: var(--space-md);
+}
+
+.result-breakdown__summary {
+  cursor: pointer;
+  list-style: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-md) var(--space-lg);
+  font-weight: 600;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.result-breakdown__summary::-webkit-details-marker {
+  display: none;
+}
+
+.result-breakdown .result-section {
+  margin-bottom: var(--space-md);
+}
+
+/* ── 1. Header Section ── */
+.result-section--header {
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(157, 78, 221, 0.05));
+  border-color: var(--border-color-strong);
+}
+
+.result-greeting {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.result-name {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+}
+
+.result-date {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ── 2. Score Section ── */
+.score-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.score-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 100px;
+}
+
+.score-label__icon { font-size: 1.1rem; }
+
+.score-stars {
+  display: flex;
+  gap: 3px;
+  font-size: 1.1rem;
+}
+
+.star-filled { color: var(--star-filled); }
+.star-empty  { color: var(--star-empty); }
+
+/* ── 3. Lucky Section ── */
+.lucky-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .lucky-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+}
+
+.lucky-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-md) var(--space-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.lucky-item:hover { border-color: var(--border-color-strong); }
+
+.lucky-item__icon   { font-size: 1.5rem; }
+.lucky-item__label  { font-size: var(--text-xs); color: var(--text-muted); letter-spacing: 0.03em; }
+.lucky-item__value  { font-size: var(--text-base); font-weight: 700; color: var(--color-primary-light); }
+
+.lucky-item--gemstone { padding-top: var(--space-sm); }
+
+.lucky-item__thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--border-color-strong);
+  margin-bottom: 2px;
+}
+
+/* ── 4. Tarot Section ── */
+.tarot-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 640px) {
+  .tarot-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.tarot-card-art-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  align-self: center;
+}
+
+.tarot-card-art {
+  width: 160px;
+  height: 240px;
+  min-width: 160px;
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-align: center;
+  padding: var(--space-sm);
+  box-shadow: var(--shadow-glow);
+  overflow: hidden;
+}
+
+.tarot-card-art__emoji { font-size: 2.5rem; margin-bottom: var(--space-xs); }
+
+.tarot-card-art__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--border-radius-md) - 1px);
+}
+
+.tarot-arcana-badge {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 2px 10px;
+  letter-spacing: 0.03em;
+}
+
+.tarot-card-info { flex: 1; }
+
+.tarot-card-name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary-light);
+  margin-bottom: var(--space-xs);
+}
+
+.tarot-card-name-mm {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.tarot-meaning {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.7;
+}
+
+.tarot-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.tarot-field-card {
+  background: var(--bg-card-alt, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-sm);
+}
+
+.tarot-field-card__header {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tarot-field-card__text {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.tarot-advice {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: rgba(157, 78, 221, 0.08);
+  border-left: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-sm);
+}
+
+.tarot-advice__icon { margin-right: 4px; }
+
+/* ── 5. Numerology Section ── */
+.numerology-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.numerology-item__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+  letter-spacing: 0.03em;
+}
+
+.numerology-item__value {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-primary-light);
+}
+
+/* ── 6. Name Numerology Section ── */
+.name-numerology-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .name-numerology-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.name-numerology-item {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-md) var(--space-sm);
+}
+
+.name-numerology-item__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.name-numerology-item__value {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-primary-light);
+}
+
+.name-numerology-item__meaning {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+  line-height: 1.5;
+}
+
+/* ── 7. Astrology Section ── */
+.astrology-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.astrology-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.astrology-item__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.astrology-item__value {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── 8. Reading Section ── */
+.reading-paragraph {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  line-height: 2;
+  letter-spacing: 0.02em;
+}
+
+/* ── 9. Advice Section ── */
+.advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.advice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.advice-item__check {
+  color: var(--color-success);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── 10. Quote Section ── */
+.result-section--quote {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(157, 78, 221, 0.12), rgba(157, 78, 221, 0.03));
+}
+
+.quote-text {
+  font-size: var(--text-lg);
+  color: var(--color-primary-light);
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: var(--space-sm);
+}
+
+.quote-text::before { content: '"'; }
+.quote-text::after  { content: '"'; }
+
+.quote-author {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ── 11. Share Section ── */
+.share-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+@media (min-width: 480px) {
+  .share-buttons { flex-direction: row; }
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 12px var(--space-lg);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-myanmar);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  flex: 1;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.share-btn:hover  { transform: translateY(-2px); opacity: 0.9; }
+.share-btn:active { transform: translateY(0); }
+.share-btn:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+.share-btn--facebook { background: #1877f2; }
+.share-btn--telegram { background: #26a5e4; }
+.share-btn--copy     { background: var(--color-primary); }
+
+/* ── Global Error Banner ── */
+.error-banner--global {
+  margin: var(--space-md);
+  text-align: center;
+}

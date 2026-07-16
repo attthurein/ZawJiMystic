@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZawJiMystic — နေ့စဉ် ကံဇာတာဟောရန်</title>
+  <meta name="description" content="နာမည်နှင့် မွေးသက္ကရာဇ် ထည့်ရုံဖြင့် Numerology, Tarot, Myanmar Astrology ပေါင်းစပ်ထားသော နေ့စဉ် ဗေဒင်ဖတ်ချက် ရယူပါ">
+  <meta property="og:title" content="ZawJiMystic — နေ့စဉ် ဗေဒင်ဖတ်ချက်">
+  <meta property="og:description" content="နာမည်နှင့် မွေးသက္ကရာဇ် ထည့်ရုံဖြင့် Numerology, Tarot, Myanmar Astrology ပေါင်းစပ်ထားသော နေ့စဉ် ဗေဒင်ဖတ်ချက် ရယူပါ">
+  <meta property="og:image" content="assets/images/logo/android-chrome-512x512.png">
+  <meta property="og:type" content="website">
+
+  <!-- Myanmar Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+
+  <!-- Favicon & App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16x16.png">
+  <link rel="manifest" href="assets/images/logo/site.webmanifest">
+  <meta name="theme-color" content="#0d0221">
+</head>
+<body>
+
+  <!-- ========== Loading Overlay ========== -->
+  <div id="loading-overlay" class="loading-overlay" aria-hidden="true" role="status">
+    <div class="loading-content">
+      <div class="loading-spinner">🔮</div>
+      <p class="loading-text">ကံဇာတာ တွက်ချက်နေပါသည်...</p>
+    </div>
+  </div>
+
+  <!-- ========== Main Content ========== -->
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section id="hero-section" class="hero-section">
+      <img class="hero-logo" src="assets/images/logo/android-chrome-512x512.png" alt="ZawJiMystic လိုဂို" width="120" height="120">
+      <h1 class="hero-title">ZawJiMystic Daily</h1>
+      <p class="hero-subtitle">နေ့စဉ် ကံဇာတာဟောရန်</p>
+
+      <!-- Feature Icons -->
+      <div class="feature-icons" aria-label="ဝန်ဆောင်မှုများ">
+        <div class="feature-icon">
+          <span class="feature-icon__emoji">🃏</span>
+          <span class="feature-icon__label">Tarot</span>
+        </div>
+        <div class="feature-icon">
+          <span class="feature-icon__emoji">🔢</span>
+          <span class="feature-icon__label">Numerology</span>
+        </div>
+        <div class="feature-icon">
+          <span class="feature-icon__emoji">🌏</span>
+          <span class="feature-icon__label">Myanmar Astrology</span>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-lg" type="button">
+        စတင်မည်
+      </button>
+    </section>
+
+    <!-- Input Section (hidden initially) -->
+    <section id="input-section" class="input-section" hidden>
+      <div class="input-section__header">
+        <h2 class="input-section__title">သင့်အချက်အလက် ထည့်သွင်းပါ</h2>
+        <p class="input-section__subtitle">မွေးသက္ကရာဇ်ဖြင့် ယနေ့တစ်နေ့တာ ကံဇာတာကို ဟောကြားပေးပါမည်</p>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="form-error-banner" class="error-banner" hidden role="alert" aria-live="assertive"></div>
+
+      <form id="reading-form" class="reading-form" novalidate>
+
+        <!-- Myanmar Name -->
+        <div class="form-field">
+          <label class="form-label" for="myanmar-name">
+            အမည် <span class="required-mark" aria-label="လိုအပ်သည်">*</span>
+          </label>
+          <input
+            id="myanmar-name"
+            class="form-input"
+            type="text"
+            name="myanmarName"
+            placeholder="ဥပမာ — မောင်ဇော်ဂျီ"
+            maxlength="100"
+            autocomplete="name"
+            aria-required="true"
+            aria-describedby="myanmar-name-error"
+          >
+          <span id="myanmar-name-error" class="error-msg" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- English Name (optional) -->
+        <div class="form-field">
+          <label class="form-label" for="english-name">
+            English Name <span class="optional-mark">(optional)</span>
+          </label>
+          <input
+            id="english-name"
+            class="form-input"
+            type="text"
+            name="englishName"
+            placeholder="e.g. Zaw Ji"
+            maxlength="100"
+            autocomplete="off"
+            aria-describedby="english-name-hint"
+          >
+          <span id="english-name-hint" class="form-hint">ထည့်သွင်းပါက နာမည်တွက်ကိန်း (Name Numerology) ကို ထပ်မံဟောကြားပေးပါမည်</span>
+        </div>
+
+        <!-- Date of Birth -->
+        <fieldset class="form-fieldset">
+          <legend class="form-legend">
+            မွေးသက္ကရာဇ် <span class="required-mark" aria-label="လိုအပ်သည်">*</span>
+            <span class="form-hint form-hint--inline">(မြန်မာ (၀-၉) သို့မဟုတ် English (0-9) ဂဏန်း ရိုက်ထည့်နိုင်သည်)</span>
+          </legend>
+          <div class="dob-fields">
+
+            <!-- Day -->
+            <div class="form-field form-field--dob">
+              <label class="form-label" for="dob-day">ရက် (DD)</label>
+              <input
+                id="dob-day"
+                class="form-input form-input--dob"
+                type="text"
+                inputmode="numeric"
+                name="day"
+                placeholder="DD"
+                maxlength="2"
+                aria-required="true"
+                aria-describedby="dob-day-error"
+              >
+              <span id="dob-day-error" class="error-msg" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Month -->
+            <div class="form-field form-field--dob">
+              <label class="form-label" for="dob-month">လ (MM)</label>
+              <input
+                id="dob-month"
+                class="form-input form-input--dob"
+                type="text"
+                inputmode="numeric"
+                name="month"
+                placeholder="MM"
+                maxlength="2"
+                aria-required="true"
+                aria-describedby="dob-month-error"
+              >
+              <span id="dob-month-error" class="error-msg" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Year -->
+            <div class="form-field form-field--dob">
+              <label class="form-label" for="dob-year">နှစ် (YYYY)</label>
+              <input
+                id="dob-year"
+                class="form-input form-input--dob form-input--year"
+                type="text"
+                inputmode="numeric"
+                name="year"
+                placeholder="YYYY"
+                maxlength="4"
+                aria-required="true"
+                aria-describedby="dob-year-error"
+              >
+              <span id="dob-year-error" class="error-msg" role="alert" aria-live="polite"></span>
+            </div>
+
+          </div>
+          <!-- Date combination error -->
+          <span id="dob-combo-error" class="error-msg error-msg--combo" role="alert" aria-live="polite"></span>
+        </fieldset>
+
+        <!-- Gender (optional) -->
+        <div class="form-field">
+          <label class="form-label" for="gender">
+            ကျား / မ <span class="optional-mark">(optional)</span>
+          </label>
+          <select id="gender" class="form-select" name="gender">
+            <option value="">— ရွေးချယ်ရန် —</option>
+            <option value="male">ကျား</option>
+            <option value="female">မ</option>
+            <option value="other">အခြား</option>
+          </select>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="submit-btn" class="btn btn-primary btn-full" type="submit">
+          🔮 ကံဇာတာဟောမည်
+        </button>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Script -->
+  <script type="module" src="pages/index.js"></script>
+</body>
+</html>
