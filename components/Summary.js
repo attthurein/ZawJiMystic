@@ -10,7 +10,7 @@ export function renderSummarySection({ overallScore, theme, mood, energy }) {
 
   const title = document.createElement('h2');
   title.className = 'section-title';
-  title.textContent = '🔮 ယနေ့ ကံဇာတာ ခြုံငုံသုံးသပ်ချက်';
+  title.textContent = '🔮 ယနေ့တစ်နေ့တာ ကံဇာတာ အနှစ်ချုပ်';
   section.appendChild(title);
 
   const overallStars = Math.max(1, Math.min(5, Math.round(overallScore / 20)));

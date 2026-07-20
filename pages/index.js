@@ -28,9 +28,16 @@ function showLoading() {
   document
     .querySelectorAll('#reading-form input, #reading-form select, #reading-form button')
     .forEach((el) => { el.disabled = true; });
+  // Move focus to loading overlay for screen readers
+  const loadingText = overlay.querySelector('.loading-text');
+  if (loadingText) loadingText.focus();
 }
 
 function startCalculation(userData) {
+  // Dismiss mobile keyboard
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
   showLoading();
   const MIN_DISPLAY_MS = 1200; // minimum loading animation time (UX feel)
   const startTime = Date.now();
@@ -40,7 +47,7 @@ function startCalculation(userData) {
     // sessionStorage failed — show error and re-enable form
     const banner = document.getElementById('form-error-banner');
     if (banner) {
-      banner.textContent = 'Browser storage မရနိုင်ပါ။ Private mode ဖြင့် ဖွင့်ထားပါက ပုံမှန် mode ဖြင့် ကြိုးစားပါ။';
+      banner.textContent = 'ဘရောင်ဇာ သိမ်းဆည်းမှု မရနိုင်ပါ။ ကိုယ်ရေးကိုယ်တာမုဒ်ဖြင့် ဖွင့်ထားပါက ပုံမှန်စနစ်ဖြင့် ကြိုးစားပါ။';
       banner.hidden = false;
     }
     document
@@ -64,6 +71,29 @@ function startCalculation(userData) {
   }, remaining);
 }
 
+function prefillFormFromStorage() {
+  try {
+    const raw = sessionStorage.getItem('userData');
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    const nameField = document.getElementById('myanmar-name');
+    const englishField = document.getElementById('english-name');
+    const dayField = document.getElementById('dob-day');
+    const monthField = document.getElementById('dob-month');
+    const yearField = document.getElementById('dob-year');
+    const genderField = document.getElementById('gender');
+
+    if (nameField && data.myanmarName) nameField.value = data.myanmarName;
+    if (englishField && data.englishName) englishField.value = data.englishName;
+    if (dayField && data.day) dayField.value = data.day;
+    if (monthField && data.month) monthField.value = data.month;
+    if (yearField && data.year) yearField.value = data.year;
+    if (genderField && data.gender) genderField.value = data.gender;
+  } catch (e) {
+    // ignore
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAnalytics();
   trackEvent('screen_view', { screen_name: 'home' });
@@ -79,6 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
     inputSection.scrollIntoView({ behavior: 'smooth' });
     trackEvent('screen_view', { screen_name: 'input_form' });
   });
+
+  prefillFormFromStorage();
 
   initForm(form, startCalculation);
 });

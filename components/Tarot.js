@@ -17,7 +17,7 @@ export function renderTarotSection(tarotCard) {
 
   const title = document.createElement('h2');
   title.className = 'section-title';
-  title.textContent = '🃏 ယနေ့ကျရောက်သော Tarot ကတ်';
+  title.textContent = '🃏 ယနေ့ကျရောက်သော Tarot ကတ်၏ အဓိပ္ပာယ်';
   section.appendChild(title);
 
   const layout = document.createElement('div');

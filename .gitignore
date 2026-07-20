@@ -6,3 +6,7 @@ Thumbs.db
 *.log
 .vscode/*
 !.vscode/settings.json
+.agents/
+.claude/
+.kiro/
+coverage/

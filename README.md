@@ -1,98 +1,153 @@
 # ZawJiMystic
 
-နေ့စဉ် ဗေဒင်ဖတ်ချက် (Daily Fortune Reading) — Numerology + Tarot + Myanmar Astrology ပေါင်းစပ်ထားသော static web app။ Login/Database မလို၊ User က အမည်နှင့် မွေးနေ့ထည့်ရုံနဲ့ နေ့စဉ်ဟောကိန်း ချက်ချင်းရရှိသည်။
+ZawJiMystic သည် နေ့စဉ် ကံဇာတာ/ဗေဒင်ဟောချက်ကို **Numerology + Tarot + Myanmar Astrology** ပေါင်းစပ်တွက်ချက်ပေးသော static web app ဖြစ်သည်။ Login, backend server, database မလိုအပ်ဘဲ browser ပေါ်တွင်သာ အလုပ်လုပ်သည်။
+
+## Current Status
+
+- **Architecture**: Static HTML/CSS/JavaScript app
+- **Pages**: `index.html`, `result.html`, `privacy.html`, `terms.html`
+- **Data Source**: Local JSON files under `data/`
+- **Storage**: `sessionStorage` for normal flow, encoded URL parameter for share links
+- **Analytics**: Client-side GA4 event tracking only, no PII in custom events
+- **SEO/Legal**: `robots.txt`, `sitemap.xml`, Privacy Policy, Terms and Conditions included
 
 ## Run လုပ်နည်း
 
-Build step မလိုပါ — static file များဖြစ်၍ local server တစ်ခုနှင့် serve ရုံလုံလောက်သည်။
+Build step မလိုပါ။ ES module import များနှင့် `fetch()` ဖြင့် JSON data ဖတ်သောကြောင့် local server တစ်ခုဖြင့် serve လုပ်ရန်လိုသည်။
 
 ```bash
 python -m http.server 8080
-# ဒါမှမဟုတ် VSCode Live Server extension
 ```
 
-ပြီးရင် `http://localhost:8080/index.html` ကို browser ဖြင့် ဖွင့်ပါ။
+ပြီးလျှင် browser တွင် ဖွင့်ပါ။
+
+```text
+http://localhost:8080/index.html
+```
+
+VS Code Live Server extension သုံး၍လည်း run လုပ်နိုင်သည်။
+
+## User Flow
+
+1. `index.html` တွင် user က အမည်၊ မွေးသက္ကရာဇ်၊ optional English name နှင့် gender ထည့်သည်။
+2. `components/Form.js` က Myanmar/English digit များကို normalize လုပ်ပြီး date validation စစ်သည်။
+3. Valid ဖြစ်ပါက `pages/index.js` က data ကို `sessionStorage` ထဲသိမ်းပြီး `result.html` သို့ပို့သည်။
+4. `pages/result.js` က Numerology, Tarot, Myanmar Astrology, Score, Reading engine များကို ချိတ်ဆက်တွက်ချက်သည်။
+5. Result page တွင် summary, category predictions, advice, quote, lucky items, tarot, numerology, astrology sections များ render လုပ်သည်။
+6. Share link သုံးပါက user data ကို URL-safe encoded parameter အဖြစ်ထည့်ပြီး recipient ဘက်တွင် result ပြန်ဖော်ပြနိုင်သည်။
 
 ## Folder Structure
 
+```text
+assets/
+  css/       Main, index, result, legal page styles
+  images/    Logo, tarot card art, gemstone images
+  js/        GA4 analytics helper
+components/  Result and form UI render modules
+data/        Tarot, numerology, astrology, advice, quotes, predictions, activities, themes
+engine/      Numerology, name numerology, tarot draw, astrology, score, reading logic
+pages/       Page-level orchestration for index and result pages
+index.html   Home and input form
+result.html  Reading result page
+privacy.html Privacy Policy
+terms.html   Terms and Conditions
+robots.txt   Search crawler rules
+sitemap.xml  Sitemap for public index page
+PENDING.md   Future scope and backend-dependent items
 ```
-data/       — JSON data (tarot, numerology, astrology, advice, quotes, predictions, activities, themes...)
-engine/     — တွက်ချက်မှု logic (numerology, nameNumerology, tarot, astrology, score, reading)
-components/ — UI render function များ
-pages/      — index.js (Home/Input), result.js (Result page orchestration)
-assets/     — CSS, images (logo, tarot card art)
-.kiro/specs — original requirements.md / design.md / tasks.md (spec-driven development source)
+
+## Core Features
+
+- **Input Form**: Myanmar name required, English name optional, DOB required, gender optional
+- **Digit Support**: Myanmar digits `၀-၉` and English digits `0-9`
+- **Validation**: Empty name, invalid day/month/year, impossible dates such as February 30
+- **Numerology**: Life Path, Today Number, Personal Day, Master Numbers `11`, `22`, `33`
+- **Name Numerology**: Expression, Soul Urge, Personality, Name Number from optional English name
+- **Tarot**: 78-card deterministic daily draw based on life path and current date
+- **Myanmar Astrology**: Birthday weekday, planet, Mahabote, direction, lucky color/number/time, element, flower, gemstone
+- **Scores**: Love, Career, Money, Health, Luck star scores and overall score
+- **Daily Report**: Summary, combined reading, category predictions, good/avoid lists, advice, quote, timeline
+- **Sharing**: Facebook, Telegram, copy link with encoded result data
+- **Responsive UI**: Home, result, legal pages designed for mobile and desktop
+
+## Engine Overview
+
+- `engine/numerology.js` calculates life path, today number, and personal day with master-number preservation.
+- `engine/nameNumerology.js` applies the Pythagorean chart to English names.
+- `engine/tarot.js` loads `data/tarot.json` and performs deterministic daily card selection.
+- `engine/astrology.js` calculates birthday weekday using UTC-safe dates and maps it to Myanmar astrology data.
+- `engine/score.js` combines numerology, tarot arcana, and Mahabote modifiers into star scores.
+- `engine/reading.js` builds the Myanmar reading paragraph and loads advice, quotes, summary themes, activities, and category predictions.
+
+## Data Files
+
+- `data/tarot.json`: 78 tarot cards with Myanmar names, meanings, category guidance, advice, and image paths
+- `data/numerology.json`: Life path scores, today-number modifiers, Mahabote modifiers
+- `data/nameNumerology.json`: Name numerology reference content
+- `data/astrology.json`: 7 weekday astrology records and lucky-item metadata
+- `data/advice.json`: Life path and weekday based advice
+- `data/quotes.json`: Daily quote pool
+- `data/predictions.json`: Love, career, money, health predictions by life path
+- `data/activities.json`: Good-for-today and avoid lists by personal day
+- `data/themes.json`: Summary themes, mood labels, and energy labels
+- `data/colors.json`: Color metadata used by the app data set
+
+## Privacy and Security
+
+- Form data is not sent to a backend server.
+- Normal navigation stores form data only in `sessionStorage`.
+- Shared result links encode the data inside the URL parameter, so anyone with the link can reproduce that reading.
+- Analytics custom events must not include name, DOB, gender, or other PII.
+- HTML pages include a Content Security Policy allowing self-hosted assets, Google Fonts, Google Tag Manager, and Google Analytics endpoints.
+- `privacy.html` and `terms.html` are marked `noindex, follow`.
+
+## Analytics
+
+Analytics is implemented in `assets/js/analytics.js` using GA4.
+
+Configured Measurement ID:
+
+```text
+G-4W63LF29CR
 ```
 
-## ပြီးစီးပြီးသော Feature များ
+Tracked events:
 
-### Core MVP (Phase 1 — `.kiro/specs/zawji-mystic/tasks.md` Task 1–14 အားလုံး ပြီးစီး)
+- `screen_view`: home, input form, result
+- `daily_reading_generate`: form submitted, with boolean metadata only
+- `reading_complete`: result rendered, with non-PII fortune metadata
+- `feature_view`: breakdown section opened
+- `reading_share`: Facebook, Telegram, or copy link
 
-- **Input Form** — Myanmar Name (required), English Name (optional), DOB (DD/MM/YYYY), Gender (optional) + full validation (empty name, invalid date range, Feb 30 စသည့် invalid date combo)
-- **Numerology Engine** — Life Path, Today's Number, Personal Day (Master Numbers 11/22/33 ထိန်းသိမ်းသော digit-reduction)
-- **Name Numerology Engine** — Pythagorean chart, Expression / Soul Urge / Personality / Name Number
-- **Tarot Engine** — 78 ကတ်စလုံး (Major + Minor Arcana), `crypto.getRandomValues()` random draw
-- **Myanmar Astrology Engine** — UTC-safe weekday calculation, Planet / Mahabote / Direction lookup
-- **Score Engine** — Love / Career / Money / Health / Luck 1–5 star score
-- **Reading Generator** — Life Path + Tarot + Astrology ပေါင်းစပ် Myanmar ဟောကိန်းစာပိုဒ်၊ deterministic advice + quote
-- **Result Page** — Share (Facebook, Telegram, Copy Link + toast), responsive (320px–1440px), sessionStorage-based navigation (direct access → index.html redirect)
+Backend-dependent analytics such as user registration, DAU/MAU, retention, feedback history, reading history, and admin dashboard are intentionally out of scope for this static architecture. See `PENDING.md`.
 
-### Enhanced Report (High + Medium Priority — ဆက်လက်ထည့်သွင်းခဲ့သည်များ)
+## SEO and Legal
 
-**High Priority — ✅ ပြီးစီး**
-1. **Overall Summary Card** — Score 5 ခု ပေါင်းစပ် Overall Score (0–100), Theme, Mood, Energy Level (`data/themes.json`, `engine/score.js#calculateOverallScore`, `components/Summary.js`)
-2. **Category-based Predictions** — Love/Career/Money/Health တစ်ခုစီအလိုက် သီးခြားဟောကိန်း (`data/predictions.json`, `engine/reading.js#getCategoryPredictions`, `components/Prediction.js`)
-3. **Good For Today / Things to Avoid** — Personal Day အလိုက် အကြံပြု/ရှောင်ကြဉ်စရာ list (`data/activities.json`, `engine/reading.js#getActivities`, `components/Activities.js`)
-4. **Better Tarot Layout** — ကတ်ပုံအကြီးဆွဲ + Arcana badge + category field-card grid + advice highlight box
+- `index.html` has canonical URL and social preview metadata.
+- `result.html` is marked `noindex, follow` because results are user-specific.
+- `privacy.html` explains local/session storage, GA4 collection, cookies, and data-sharing stance.
+- `terms.html` defines entertainment-only usage, liability limits, user responsibilities, and content ownership.
+- `robots.txt` allows crawling and points to `sitemap.xml`.
+- `sitemap.xml` currently lists the public home page only.
 
-**Medium Priority — ✅ ပြီးစီး**
-1. **Lucky Element / Flower / Gemstone** — `data/astrology.json` weekday 7 ခုစလုံးတွင် ထည့်သွင်း
-2. **Energy Meter** — Score 5 ခု visual progress bar (`components/Energy.js`)
-3. **Daily Timeline** — Morning/Afternoon/Evening/Night 4 အချိန်ပိုင်း star rating (`engine/score.js#calculateTimeline`, `components/Timeline.js`)
+## Verification Checklist
 
-### Result Page UX ပြင်ဆင်ချက်
+Use this checklist before publishing changes:
 
-- ဟောကိန်းစာပိုဒ် (Reading) + Predictions + Advice + Quote ကို ထိပ်ဆုံး ချက်ချင်းမြင်ရအောင် ပြင်ဆင်
-- Score/Lucky/Tarot/Numerology/Astrology စသော detail sections များကို `<details>` collapsible "အသေးစိတ်ဟောကိန်း အချက်အလက်များ" အောက်တွင် စုစည်း
+- Start a local static server and open `index.html`.
+- Submit valid DOB with Myanmar digits and English digits.
+- Try invalid dates such as `31/02/YYYY` and future years.
+- Confirm `result.html` renders summary, reading, predictions, advice, quote, details, and share buttons.
+- Open the copied share link in a fresh tab and confirm the same result can render from the URL parameter.
+- Check browser console for runtime errors.
+- Confirm GA4 requests are sent only when analytics is enabled and contain no PII.
+- Review `privacy.html` and `terms.html` after any storage, analytics, or sharing behavior changes.
 
-## Verify လုပ်ခဲ့ပုံ
+## Known Limits
 
-- Data schema completeness (Life Path 12 ခု, Weekday 7 ခု, Tarot 78 ကတ် — missing field မရှိကြောင်း script ဖြင့် စစ်ဆေးပြီး)
-- Engine logic unit test (Life Path calculation, Master Number preservation, Overall Score/Timeline range 1–5)
-- Browser-context HTTP fetch simulation (data files အားလုံး correct resolve ဖြစ်ကြောင်း)
-- Playwright headless browser ဖြင့် end-to-end flow (Home → Input → Result) + console error 0 ကြောင်း confirm
-- Screenshot ဖြင့် visual regression check (Section အားလုံး render ဖြစ်ကြောင်း)
+- No login, saved history, backend API, database, payment, or admin dashboard.
+- Daily tarot draw is deterministic by date and life path, not random per refresh.
+- Share links contain encoded user-provided reading inputs in the URL.
+- Date-sensitive values use the visitor browser environment.
+- Extended features such as weekly/monthly readings, compatibility, AI chat, PDF reports, notifications, and premium gating are tracked in `PENDING.md`.
 
-## Analytics (GA4)
-
-Backend/DB မလိုဘဲ static architecture ထဲမှာသာ ရနိုင်တဲ့ event tracking subset ကို ထည့်သွင်းထားသည် (`assets/js/analytics.js`)။
-
-**Setup**: ✅ Configure ပြီးသား — `assets/js/analytics.js` ထဲ `GA_MEASUREMENT_ID` ဖြင့် live tracking အလုပ်လုပ်နေပါပြီ။ Playwright ဖြင့် live verify လုပ်ပြီး `google-analytics.com/g/collect` ကို event ရောက်ရှိကြောင်း confirm ထားပါသည်။
-
-**GA4 Property Details** (analytics.google.com → Admin တွင် ပြန်ရှာချင်ရင်):
-
-| Field | Value |
-|---|---|
-| Account name | ZawJiMystic |
-| Account ID | 401229605 |
-| Property name | ZawJiMystic |
-| Property ID | 545670316 |
-| Stream name | ZawJiMystic |
-| Stream URL | https://www.mystic.zawji.net |
-| Stream ID | 15261187223 |
-| **Measurement ID** | **`G-4W63LF29CR`** |
-
-Realtime traffic ကြည့်ချင်ရင် GA4 → Reports → Realtime တွင် ကြည့်နိုင်သည်။
-
-**Track ထားသော Event များ** (PII — name/DOB/gender — လုံးဝမပါ):
-- `screen_view` — home / input_form / result
-- `daily_reading_generate` — form submit (metadata: `has_english_name`, `has_gender` boolean only)
-- `reading_complete` — result page render ပြီးစီးချိန် (metadata: `life_path`, `weekday`, `tarot_card`, `tarot_arcana`, `overall_score`)
-- `feature_view` — breakdown details section ဖွင့်ကြည့်ချိန်
-- `reading_share` — Facebook / Telegram / Copy Link method
-
-**Backend လိုအပ်၍ Phase 1 architecture နှင့် scope မကိုက်သေးသော analytics** (User accounts, DAU/MAU/Retention, AI Chat analytics, Admin Dashboard) ကို [`PENDING.md`](PENDING.md) တွင် မှတ်တမ်းတင်ထားသည်။
-
-## ဆက်လက်လုပ်ဆောင်ရန် ကျန်ရှိသည်များ
-
-[`PENDING.md`](PENDING.md) ကို ကြည့်ပါ။

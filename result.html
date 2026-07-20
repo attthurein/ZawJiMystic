@@ -2,18 +2,27 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZawJiMystic — ဖတ်ချက် ရလဒ်</title>
-  <meta name="description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဖတ်ချက် ရလဒ်">
-  <meta property="og:title" content="ZawJiMystic — ဖတ်ချက် ရလဒ်">
-  <meta property="og:description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဖတ်ချက် ရလဒ်">
+  <title>ZawJiMystic — ဟောချက် ရလဒ်</title>
+  <meta name="description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဟောချက် ရလဒ်">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.mystic.zawji.net/result.html">
+  <meta property="og:title" content="ZawJiMystic — ဟောချက် ရလဒ်">
+  <meta property="og:description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဟောချက် ရလဒ်">
   <meta property="og:image" content="assets/images/logo/android-chrome-512x512.png">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mystic.zawji.net/result.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZawJiMystic — ဟောချက် ရလဒ်">
+  <meta name="twitter:description" content="ZawJiMystic နေ့စဉ် ဗေဒင်ဟောချက် ရလဒ်">
+  <meta name="twitter:image" content="assets/images/logo/android-chrome-512x512.png">
 
-  <!-- Myanmar Font -->
+  <!-- Myanmar Font (non-blocking preload) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap"></noscript>
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/main.css">
@@ -24,29 +33,49 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16x16.png">
   <link rel="manifest" href="assets/images/logo/site.webmanifest">
-  <meta name="theme-color" content="#0d0221">
+  <meta name="theme-color" content="#0d0221" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1a0533" media="(prefers-color-scheme: light)">
 </head>
 <body>
+  <!-- Skip to content -->
+  <a href="#result-container" class="skip-link">အဓိကအကြောင်းအရာသို့ သွားရန်</a>
+
+  <!-- Loading Overlay for Result Page -->
+  <div id="result-loading" class="loading-overlay visible" aria-hidden="false" role="status">
+    <div class="loading-content">
+      <div class="loading-spinner">
+        <div class="loading-spinner__orbit">
+          <img src="assets/images/logo/android-chrome-192x192.png" alt="" class="loading-spinner__img" width="96" height="96">
+          <span class="loading-spinner__dot" style="--i:0"></span>
+          <span class="loading-spinner__dot" style="--i:1"></span>
+          <span class="loading-spinner__dot" style="--i:2"></span>
+          <span class="loading-spinner__dot" style="--i:3"></span>
+        </div>
+      </div>
+      <p class="loading-text" tabindex="-1">ဟောကိန်းများကို ဖတ်ရှုနေပါသည်...</p>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Top Navigation -->
-  <nav class="top-nav" aria-label="ထိပ်ဆုံး လမ်းညွှန်">
-    <a href="index.html" class="nav-back" aria-label="ပြန်သွားပါ">← နောက်သို့</a>
-    <span class="nav-logo">
+  <nav class="top-nav" aria-label="ထိပ်ပိုင်း လမ်းညွှန်">
+    <a href="index.html" class="nav-back" aria-label="ပြန်သွားပါ">← နောက်ပြန်</a>
+    <a href="index.html" class="nav-logo" aria-label="ZawJiMystic ပင်မစာမျက်နှာ">
       <img src="assets/images/logo/favicon-32x32.png" alt="" width="20" height="20">
       ZawJiMystic
-    </span>
+    </a>
   </nav>
 
   <!-- Error Banner -->
   <div id="error-banner" class="error-banner error-banner--global" hidden role="alert" aria-live="assertive">
-    တစ်ခုခု မှားယွင်းနေပါသည်။ ကျေးဇူးပြု၍ <a href="index.html">ပြန်လည်ကြိုးစားကြည့်ပါ</a>။
+    <p>တစ်ခုခု မှားယွင်းနေပါသည်။ ကျေးဇူးပြု၍ ပြန်လည်ကြိုးစားပါ။</p>
+    <button id="retry-btn" class="btn btn-primary" type="button">🔄 ပြန်လည်ကြိုးစားရန်</button>
   </div>
 
   <!-- Main Result Container -->
-  <main class="container" id="result-container">
+  <main class="container" id="result-container" aria-busy="true">
 
     <!-- 1. Header Section -->
     <section id="section-header" class="result-section result-section--header" aria-label="နှုတ်ဆက်ခြင်း">
@@ -59,7 +88,7 @@
     </section>
 
     <!-- Today's Reading Section (combined prophecy — shown first) -->
-    <section id="section-reading" class="result-section result-section--reading" aria-label="ဒီနေ့ ဖတ်ချက်">
+    <section id="section-reading" class="result-section result-section--reading" aria-label="ယနေ့တစ်နေ့တာ ဟောချက်">
       <!-- Populated by result.js -->
     </section>
 
@@ -69,31 +98,31 @@
     </section>
 
     <!-- Good For Today / Things to Avoid Section -->
-    <section id="section-activities" class="result-section result-section--activities" aria-label="ဒီနေ့အတွက် လမ်းညွှန်ချက်">
+      <section id="section-activities" class="result-section result-section--activities" aria-label="ယနေ့အတွက် လမ်းညွှန်ချက်">
       <!-- Populated by result.js via Activities.js component -->
     </section>
 
     <!-- Today's Advice Section -->
-    <section id="section-advice" class="result-section result-section--advice" aria-label="ဒီနေ့ လုပ်ဆောင်ချက်">
+    <section id="section-advice" class="result-section result-section--advice" aria-label="ယနေ့အတွက် အကြံပြုချက်">
       <!-- Populated by result.js -->
     </section>
 
     <!-- Quote Section -->
-    <section id="section-quote" class="result-section result-section--quote" aria-label="ဒီနေ့ ဆိုရိုး">
+    <section id="section-quote" class="result-section result-section--quote" aria-label="ယနေ့အတွက် ဆိုရိုးစကား">
       <!-- Populated by result.js -->
     </section>
 
     <!-- Breakdown (collapsed by default) — Score / Lucky / Tarot / Numerology / Astrology -->
     <details id="section-breakdown" class="result-breakdown">
-      <summary class="result-breakdown__summary">အသေးစိတ် ဟောကိန်း အချက်အလက်များ ကြည့်ရန် 🔍</summary>
+      <summary class="result-breakdown__summary">အသေးစိတ် ဟောကိန်းအချက်အလက်များ ကြည့်ရန် 🔍</summary>
 
       <!-- Score Section -->
-      <section id="section-scores" class="result-section result-section--scores" aria-label="ကြယ်ပွင့် ရမှတ်">
+      <section id="section-scores" class="result-section result-section--scores" aria-label="ကြယ်ပွင့်ရမှတ်">
         <!-- Populated by result.js via Score.js component -->
       </section>
 
       <!-- Energy Meter Section -->
-      <section id="section-energy" class="result-section result-section--energy" aria-label="စွမ်းအင် မီတာ">
+      <section id="section-energy" class="result-section result-section--energy" aria-label="စွမ်းအင်မီတာ">
         <!-- Populated by result.js via Energy.js component -->
       </section>
 
@@ -108,7 +137,7 @@
       </section>
 
       <!-- Tarot Section -->
-      <section id="section-tarot" class="result-section result-section--tarot" aria-label="ဒီနေ့ Tarot ကတ်">
+      <section id="section-tarot" class="result-section result-section--tarot" aria-label="ယနေ့ကျရောက်သော Tarot ကတ်၏ အဓိပ္ပာယ်">
         <!-- Populated by result.js via Tarot.js + Card.js components -->
       </section>
 
@@ -123,7 +152,7 @@
       </section>
 
       <!-- Myanmar Astrology Section -->
-      <section id="section-astrology" class="result-section result-section--astrology" aria-label="မြန်မာ ဗေဒင်">
+      <section id="section-astrology" class="result-section result-section--astrology" aria-label="မြန်မာဗေဒင်">
         <!-- Populated by result.js -->
       </section>
     </details>
@@ -134,6 +163,12 @@
     </section>
 
   </main>
+
+  <footer class="site-footer">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="mailto:support@zawji.net">Contact</a>
+  </footer>
 
   <!-- Script -->
   <script type="module" src="pages/result.js"></script>

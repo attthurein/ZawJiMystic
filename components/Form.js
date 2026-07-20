@@ -59,17 +59,86 @@ export function validateForm(data) {
 function showFieldError(fieldId, errorId, message) {
   const field = document.getElementById(fieldId);
   const errorEl = document.getElementById(errorId);
-  if (field) field.classList.add('error');
+  if (field) {
+    field.classList.add('error');
+    field.setAttribute('aria-invalid', 'true');
+    if (errorId) field.setAttribute('aria-describedby', errorId);
+  }
   if (errorEl) errorEl.textContent = message;
 }
 
 function clearFieldErrors() {
   ['myanmar-name', 'dob-day', 'dob-month', 'dob-year'].forEach((id) => {
-    document.getElementById(id)?.classList.remove('error');
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('error');
+      el.removeAttribute('aria-invalid');
+    }
   });
   ['myanmar-name-error', 'dob-day-error', 'dob-month-error', 'dob-year-error', 'dob-combo-error'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.textContent = '';
+  });
+}
+
+function validateField(name, value, formData) {
+  const data = { ...formData, [name]: value };
+  return validateForm(data);
+}
+
+function setupFieldValidation(fieldId, name, formEl) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+
+  field.addEventListener('blur', () => {
+    const data = serializeForm(formEl);
+    const result = validateField(name, data[name], data);
+    const errorId = fieldId + '-error';
+
+    if (name === 'day' || name === 'month' || name === 'year') {
+      clearFieldErrors();
+      const full = serializeForm(formEl);
+      const fullResult = validateForm(full);
+      if (fullResult.errors.day) showFieldError('dob-day', 'dob-day-error', fullResult.errors.day);
+      if (fullResult.errors.month) showFieldError('dob-month', 'dob-month-error', fullResult.errors.month);
+      if (fullResult.errors.year) showFieldError('dob-year', 'dob-year-error', fullResult.errors.year);
+      if (fullResult.errors.date) {
+        const comboEl = document.getElementById('dob-combo-error');
+        if (comboEl) comboEl.textContent = fullResult.errors.date;
+      }
+      if (fullResult.valid) clearFieldErrors();
+    } else {
+      const prev = document.getElementById(errorId);
+      if (prev) prev.textContent = '';
+      const el = document.getElementById(fieldId);
+      if (el) {
+        el.classList.remove('error');
+        el.removeAttribute('aria-invalid');
+      }
+      if (!result.valid && result.errors[name]) {
+        showFieldError(fieldId, errorId, result.errors[name]);
+      }
+    }
+  });
+
+  field.addEventListener('input', () => {
+    const el = document.getElementById(fieldId);
+    if (el && el.classList.contains('error')) {
+      const data = serializeForm(formEl);
+      const result = validateField(name, data[name], data);
+      const errorId = fieldId + '-error';
+      if (result.valid || !result.errors[name]) {
+        el.classList.remove('error');
+        el.removeAttribute('aria-invalid');
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) errorEl.textContent = '';
+      }
+    }
+    // Clear combo error when any DOB field changes
+    if (['day', 'month', 'year'].includes(name)) {
+      const comboEl = document.getElementById('dob-combo-error');
+      if (comboEl) comboEl.textContent = '';
+    }
   });
 }
 
@@ -95,4 +164,9 @@ export function initForm(formEl, onSubmit) {
 
     onSubmit(data);
   });
+
+  setupFieldValidation('myanmar-name', 'myanmarName', formEl);
+  setupFieldValidation('dob-day', 'day', formEl);
+  setupFieldValidation('dob-month', 'month', formEl);
+  setupFieldValidation('dob-year', 'year', formEl);
 }

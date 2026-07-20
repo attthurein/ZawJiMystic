@@ -6,13 +6,13 @@
 const CATEGORIES = [
   { key: 'love', icon: '❤️', label: 'အချစ်ရေး (Love)' },
   { key: 'career', icon: '💼', label: 'အလုပ်အကိုင် (Career)' },
-  { key: 'money', icon: '💰', label: 'ငွေကြေးကံ (Money)' },
+  { key: 'money', icon: '💰', label: 'ငွေကြေး (Money)' },
   { key: 'health', icon: '💚', label: 'ကျန်းမာရေး (Health)' },
   { key: 'luck', icon: '🍀', label: 'ကံကောင်းခြင်း (Luck)' },
 ];
 
 export function renderStars(count) {
-  const filled = '⭐'.repeat(count);
+  const filled = '★'.repeat(count);
   const empty = '☆'.repeat(5 - count);
   return filled + empty;
 }
@@ -40,7 +40,7 @@ export function renderScoreSection(scores) {
     starsEl.className = 'score-stars';
     const count = scores[key] || 3;
     starsEl.innerHTML =
-      '<span class="star-filled">' + '⭐'.repeat(count) + '</span>' +
+      '<span class="star-filled">' + '★'.repeat(count) + '</span>' +
       '<span class="star-empty">' + '☆'.repeat(5 - count) + '</span>';
 
     row.appendChild(labelEl);

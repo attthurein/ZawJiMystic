@@ -24,9 +24,9 @@ export function getLifePathNumber(day, month, year) {
 
 export function getTodayNumber() {
   const today = new Date();
-  const dd = today.getUTCDate();
-  const mm = today.getUTCMonth() + 1;
-  const yyyy = today.getUTCFullYear();
+  const dd = today.getDate();
+  const mm = today.getMonth() + 1;
+  const yyyy = today.getFullYear();
   return getLifePathNumber(dd, mm, yyyy);
 }
 

@@ -15,7 +15,7 @@ export function renderPredictionSection(predictions) {
 
   const title = document.createElement('h2');
   title.className = 'section-title';
-  title.textContent = '📋 အမျိုးအစားအလိုက် ဟောကိန်း';
+  title.textContent = '📋 အမျိုးအစားအလိုက် ဟောကိန်းများ';
   section.appendChild(title);
 
   const grid = document.createElement('div');

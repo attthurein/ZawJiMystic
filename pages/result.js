@@ -25,6 +25,7 @@ import { renderPredictionSection } from '../components/Prediction.js';
 import { renderActivitiesSection } from '../components/Activities.js';
 import { renderEnergySection } from '../components/Energy.js';
 import { renderTimelineSection } from '../components/Timeline.js';
+import { initAnalytics, trackEvent } from '../assets/js/analytics.js';
 
 const MM_MONTHS = [
   'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
@@ -41,9 +42,20 @@ function safeGetStorage(key) {
   }
 }
 
-function showErrorBanner() {
+function showLoading(show) {
+  const overlay = document.getElementById('result-loading');
+  const container = document.getElementById('result-container');
+  if (overlay) {
+    overlay.setAttribute('aria-hidden', String(!show));
+    if (show) overlay.classList.add('visible');
+    else overlay.classList.remove('visible');
+  }
+  if (container) container.setAttribute('aria-busy', String(show));
+}
+
+function showErrorBanner(show = true) {
   const banner = document.getElementById('error-banner');
-  if (banner) banner.hidden = false;
+  if (banner) banner.hidden = !show;
 }
 
 function showToast(message, duration = 2500) {
@@ -102,10 +114,11 @@ async function copyLink(userData) {
     const base = window.location.href.split('?')[0];
     const shareUrl = encoded ? `${base}?r=${encoded}` : base;
     await navigator.clipboard.writeText(shareUrl);
+    trackEvent('reading_share', { method: 'copy_link' });
     showToast('လင့်ခ်ကို ကော်ပီကူးယူပြီးပါပြီ ✓');
   } catch (e) {
     const base = window.location.href.split('?')[0];
-    window.prompt('Link ကို Copy ပါ:', base);
+    window.prompt('လင့်ခ်ကို ကူးယူပါ:', base);
   }
 }
 
@@ -164,7 +177,7 @@ function renderNumerology(numerology) {
   section.appendChild(grid);
 }
 
-function renderNameNumerology(nameNumerology) {
+function renderNameNumerology(nameNumerology, meanings) {
   const section = document.getElementById('section-name-numerology');
   if (!nameNumerology) {
     section.hidden = true;
@@ -178,24 +191,24 @@ function renderNameNumerology(nameNumerology) {
 
   const grid = document.createElement('div');
   grid.className = 'name-numerology-grid';
-  grid.innerHTML = `
-    <div class="name-numerology-item">
-      <div class="name-numerology-item__label">Expression</div>
-      <div class="name-numerology-item__value">${nameNumerology.expression}</div>
-    </div>
-    <div class="name-numerology-item">
-      <div class="name-numerology-item__label">Soul Urge</div>
-      <div class="name-numerology-item__value">${nameNumerology.soulUrge}</div>
-    </div>
-    <div class="name-numerology-item">
-      <div class="name-numerology-item__label">Personality</div>
-      <div class="name-numerology-item__value">${nameNumerology.personality}</div>
-    </div>
-    <div class="name-numerology-item">
-      <div class="name-numerology-item__label">Name Number</div>
-      <div class="name-numerology-item__value">${nameNumerology.nameNumber}</div>
-    </div>
-  `;
+
+  const items = [
+    { label: 'Expression', value: nameNumerology.expression, meaning: meanings?.expression },
+    { label: 'Soul Urge', value: nameNumerology.soulUrge, meaning: meanings?.soul_urge },
+    { label: 'Personality', value: nameNumerology.personality, meaning: meanings?.personality },
+    { label: 'Name Number', value: nameNumerology.nameNumber, meaning: meanings?.name },
+  ];
+
+  items.forEach(({ label, value, meaning }) => {
+    const div = document.createElement('div');
+    div.className = 'name-numerology-item';
+    div.innerHTML = `
+      <div class="name-numerology-item__label">${label}</div>
+      <div class="name-numerology-item__value">${value}</div>
+      ${meaning ? `<div class="name-numerology-item__meaning">${meaning}</div>` : ''}
+    `;
+    grid.appendChild(div);
+  });
 
   section.appendChild(title);
   section.appendChild(grid);
@@ -236,7 +249,7 @@ function renderReading(paragraph) {
   const section = document.getElementById('section-reading');
   const title = document.createElement('h2');
   title.className = 'section-title';
-  title.textContent = '📖 ယနေ့တစ်နေ့တာ ဟောတမ်း';
+  title.textContent = '📖 ယနေ့တစ်နေ့တာ ဟောချက်';
 
   const p = document.createElement('p');
   p.className = 'reading-paragraph';
@@ -310,78 +323,140 @@ function renderShare(userData) {
   section.appendChild(title);
   section.appendChild(buttons);
 
+  buttons.querySelector('.share-btn--facebook').addEventListener('click', () => trackEvent('reading_share', { method: 'facebook' }));
+  buttons.querySelector('.share-btn--telegram').addEventListener('click', () => trackEvent('reading_share', { method: 'telegram' }));
   document.getElementById('copy-link-btn').addEventListener('click', () => copyLink(userData));
 }
 
+function safeRender(id, renderFn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  try {
+    const child = renderFn();
+    if (child) el.appendChild(child);
+  } catch (e) {
+    console.error(`Failed to render #${id}:`, e);
+    const err = document.createElement('p');
+    err.className = 'error-msg';
+    err.textContent = 'ဤအပိုင်းကို ဖတ်ရှု၍မရပါ';
+    el.appendChild(err);
+  }
+}
+
 async function initResultPage(userData) {
-  const weekdayIndex = getBirthdayWeekday(userData.day, userData.month, userData.year);
+  showLoading(true);
+  showErrorBanner(false);
 
-  const [tarotCards, astrologyData] = await Promise.all([
-    loadTarotData(),
-    getAstrologyData(weekdayIndex),
-  ]);
+  try {
+    const weekdayIndex = getBirthdayWeekday(userData.day, userData.month, userData.year);
 
-  const lifePath = getLifePathNumber(userData.day, userData.month, userData.year);
-  const todayNumber = getTodayNumber();
-  const personalDay = getPersonalDay(lifePath, todayNumber);
+    const [tarotCards, astrologyData] = await Promise.all([
+      loadTarotData(),
+      getAstrologyData(weekdayIndex),
+    ]);
 
-  const tarotCard = drawCard(tarotCards, lifePath);
+    const lifePath = getLifePathNumber(userData.day, userData.month, userData.year);
+    const todayNumber = getTodayNumber();
+    const personalDay = getPersonalDay(lifePath, todayNumber);
 
-  const nameNumerology = userData.englishName
-    ? calculateNameNumerology(userData.englishName)
-    : null;
+    const tarotCard = drawCard(tarotCards, lifePath);
 
-  const scores = await calculateScores(lifePath, todayNumber, tarotCard, astrologyData.mahabote);
-  const overallScore = calculateOverallScore(scores);
-  const summary = await getSummary(lifePath, overallScore);
-  const predictions = await getCategoryPredictions(lifePath, tarotCard);
-  const activities = await getActivities(personalDay);
-  const timeline = calculateTimeline(lifePath, personalDay);
+    const nameNumerology = userData.englishName
+      ? calculateNameNumerology(userData.englishName)
+      : null;
 
-  const reading = await generateReading({
-    lifePath,
-    todayNumber,
-    personalDay,
-    tarotCard,
-    astrologyData,
-    expressionNumber: nameNumerology ? nameNumerology.expression : null,
-  });
+    const scores = await calculateScores(lifePath, todayNumber, tarotCard, astrologyData.mahabote);
+    const overallScore = calculateOverallScore(scores);
+    const summary = await getSummary(lifePath, overallScore);
+    const predictions = await getCategoryPredictions(lifePath, tarotCard);
+    const activities = await getActivities(personalDay);
+    const timeline = calculateTimeline(lifePath, personalDay);
 
-  renderHeader(userData);
-  document.getElementById('section-summary').appendChild(renderSummarySection({
-    overallScore,
-    theme: summary.theme,
-    mood: summary.mood,
-    energy: summary.energy,
-  }));
-  document.getElementById('section-scores').appendChild(renderScoreSection(scores));
-  document.getElementById('section-energy').appendChild(renderEnergySection(scores));
-  document.getElementById('section-timeline').appendChild(renderTimelineSection(timeline));
-  document.getElementById('section-lucky').appendChild(renderLuckySection({
-    number: astrologyData.luckyNumber,
-    color: astrologyData.luckyColor,
-    colorHex: astrologyData.luckyColorHex,
-    time: astrologyData.luckyTime,
-    direction: astrologyData.direction,
-    element: astrologyData.element,
-    flower: astrologyData.flower,
-    gemstone: astrologyData.gemstone,
-  }));
-  document.getElementById('section-tarot').appendChild(renderTarotSection(tarotCard));
-  document.getElementById('section-prediction').appendChild(renderPredictionSection(predictions));
-  document.getElementById('section-activities').appendChild(renderActivitiesSection(activities));
-  renderNumerology({ lifePath, todayNumber, personalDay });
-  renderNameNumerology(nameNumerology);
-  renderAstrology(astrologyData);
-  renderReading(reading.paragraph);
-  renderAdvice(reading.advice);
-  renderQuote(reading.quote);
-  renderShare(userData);
+    let nameMeanings = null;
+    if (nameNumerology) {
+      try {
+        const resp = await fetch('data/nameNumerology.json');
+        if (resp.ok) {
+          const nnData = await resp.json();
+          nameMeanings = nnData.number_meanings?.[String(nameNumerology.expression)] || null;
+        }
+      } catch (_) { /* ignore */ }
+    }
+
+    const reading = await generateReading({
+      lifePath,
+      todayNumber,
+      personalDay,
+      tarotCard,
+      astrologyData,
+      expressionNumber: nameNumerology ? nameNumerology.expression : null,
+    });
+
+    renderHeader(userData);
+    safeRender('section-summary', () => renderSummarySection({
+      overallScore,
+      theme: summary.theme,
+      mood: summary.mood,
+      energy: summary.energy,
+    }));
+    safeRender('section-scores', () => renderScoreSection(scores));
+    safeRender('section-energy', () => renderEnergySection(scores));
+    safeRender('section-timeline', () => renderTimelineSection(timeline));
+    safeRender('section-lucky', () => renderLuckySection({
+      number: astrologyData.luckyNumber,
+      color: astrologyData.luckyColor,
+      colorHex: astrologyData.luckyColorHex,
+      time: astrologyData.luckyTime,
+      direction: astrologyData.direction,
+      element: astrologyData.element,
+      flower: astrologyData.flower,
+      gemstone: astrologyData.gemstone,
+      gemstoneImage: astrologyData.gemstoneImage,
+    }));
+    safeRender('section-tarot', () => renderTarotSection(tarotCard));
+    safeRender('section-prediction', () => renderPredictionSection(predictions));
+    safeRender('section-activities', () => renderActivitiesSection(activities));
+    renderNumerology({ lifePath, todayNumber, personalDay });
+    renderNameNumerology(nameNumerology, nameMeanings);
+    renderAstrology(astrologyData);
+    renderReading(reading.paragraph);
+    renderAdvice(reading.advice);
+    renderQuote(reading.quote);
+    renderShare(userData);
+
+    trackEvent('reading_complete', {
+      life_path: lifePath,
+      weekday: astrologyData.weekday,
+      tarot_card: tarotCard.name_mm,
+      tarot_arcana: tarotCard.arcana,
+      overall_score: overallScore,
+    });
+
+    const breakdown = document.getElementById('section-breakdown');
+    if (breakdown) {
+      breakdown.addEventListener('toggle', () => {
+        if (breakdown.open) trackEvent('feature_view', { screen_name: 'breakdown' });
+      });
+    }
+
+    showLoading(false);
+  } catch (error) {
+    console.error('Failed to render result page:', error);
+    showLoading(false);
+    showErrorBanner(true);
+  }
 }
 
 window.addEventListener('error', (event) => {
   console.error('Global error:', event.error || event.message);
-  showErrorBanner();
+  showLoading(false);
+  showErrorBanner(true);
+});
+
+document.getElementById('retry-btn')?.addEventListener('click', () => {
+  const userData = safeGetStorage('userData') || decodeUserDataFromUrl();
+  if (userData) initResultPage(userData);
+  else window.location.replace('index.html');
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -398,6 +473,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.replace('index.html');
     return;
   }
+
+  initAnalytics();
+  trackEvent('screen_view', { screen_name: 'result' });
 
   initResultPage(userData).catch((error) => {
     console.error('Failed to render result page:', error);

@@ -4,30 +4,67 @@
 
 /* ── Result Container ── */
 #result-container {
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-md) 0;
   padding-bottom: var(--space-3xl);
 }
 
 /* ── Result Sections ── */
 .result-section {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-md);
-  padding: var(--space-lg);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-md);
   backdrop-filter: blur(8px);
-  animation: fadeInUp 0.4s ease both;
+  animation: fadeInUp 0.5s ease both;
+  box-shadow: var(--shadow-card);
 }
+
+/* Staggered entrance delays — only 3 key sections for mobile perf */
+.result-section--header   { animation-delay: 0.0s; }
+.result-section--summary  { animation-delay: 0.1s; }
+.result-section--reading  { animation-delay: 0.2s; }
+.result-section--prediction { animation-delay: 0.25s; }
+.result-section--activities { animation-delay: 0.3s; }
+.result-section--advice,
+.result-section--quote,
+.result-breakdown,
+.result-section--share { animation-delay: 0.3s; }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ── Energy bar fill animation (transform-based for GPU perf) ── */
+.energy-bar__fill {
+  transform-origin: left;
+  animation: energyFill 0.8s ease-out;
+}
+
+@keyframes energyFill {
+  from { transform: scaleX(0); }
+}
+
+/* ── Star pop animation (first star only for mobile perf) ── */
+.star-filled {
+  display: inline-block;
+}
+
+.score-stars .star-filled:first-child {
+  animation: starPop 0.3s ease both;
+}
+
+@keyframes starPop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
 /* ── Overall Summary Section ── */
 .result-section--summary {
   text-align: center;
-  background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(157, 78, 221, 0.05));
+  background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(45, 212, 191, 0.08));
   border-color: var(--border-color-strong);
 }
 
@@ -37,7 +74,8 @@
   justify-content: center;
   gap: var(--space-sm);
   margin-bottom: var(--space-sm);
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
+  flex-wrap: wrap;
 }
 
 .summary-score__value {
@@ -48,19 +86,23 @@
 .summary-theme {
   color: var(--text-secondary);
   margin-bottom: var(--space-md);
+  line-height: 1.75;
 }
 
 .summary-meta {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
 }
 
 .summary-meta__item {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-sm);
 }
 
 .summary-meta__label {
@@ -76,8 +118,8 @@
 /* ── Category Prediction Section ── */
 .prediction-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
 }
 
 .prediction-card {
@@ -85,6 +127,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
   padding: var(--space-md);
+  min-width: 0;
 }
 
 .prediction-card__header {
@@ -94,6 +137,7 @@
   margin-bottom: var(--space-xs);
   font-weight: 600;
   color: var(--text-primary);
+  line-height: 1.5;
 }
 
 .prediction-card__text {
@@ -111,9 +155,12 @@
 
 .energy-row {
   display: grid;
-  grid-template-columns: 110px 1fr 44px;
+  grid-template-columns: minmax(0, 1fr) 42px;
   align-items: center;
   gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: var(--border-radius-sm);
 }
 
 .energy-row__label {
@@ -122,10 +169,14 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  min-width: 0;
+  line-height: 1.45;
 }
 
 .energy-bar {
-  height: 8px;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
@@ -141,6 +192,8 @@
   font-size: var(--text-xs);
   color: var(--text-muted);
   text-align: right;
+  grid-column: 2;
+  grid-row: 1;
 }
 
 /* ── Daily Timeline Section ── */
@@ -155,6 +208,10 @@
   justify-content: space-between;
   align-items: center;
   font-size: var(--text-sm);
+  gap: var(--space-md);
+  padding: var(--space-sm);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: var(--border-radius-sm);
 }
 
 .timeline-row__label {
@@ -164,23 +221,24 @@
   gap: 4px;
 }
 
-/* ── Good For Today / Things to Avoid Section ── */
+/* ── Good For Today / Things to Avoid Section (mobile-first) ── */
 .activities-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
 }
 
-@media (max-width: 480px) {
+@media (min-width: 561px) {
   .activities-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 .activities-col__title {
   font-size: var(--text-sm);
-  margin-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
   color: var(--text-primary);
+  line-height: 1.5;
 }
 
 .activities-list {
@@ -193,8 +251,9 @@
 .activities-list li {
   font-size: var(--text-sm);
   color: var(--text-secondary);
-  padding-left: var(--space-sm);
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-sm);
   border-left: 2px solid var(--border-color);
+  line-height: 1.7;
 }
 
 .activities-col--good .activities-list li {
@@ -207,7 +266,7 @@
 
 /* ── Breakdown (collapsible) ── */
 .result-breakdown {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .result-breakdown[open] .result-breakdown__summary {
@@ -219,11 +278,15 @@
   list-style: none;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-md);
-  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-md);
   font-weight: 600;
   color: var(--text-secondary);
   user-select: none;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  line-height: 1.55;
 }
 
 .result-breakdown__summary::-webkit-details-marker {
@@ -237,8 +300,8 @@
 /* ── 1. Header Section ── */
 .result-section--header {
   text-align: center;
-  padding: var(--space-xl) var(--space-lg);
-  background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(157, 78, 221, 0.05));
+  padding: var(--space-lg) var(--space-md);
+  background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(45, 212, 191, 0.08));
   border-color: var(--border-color-strong);
 }
 
@@ -249,13 +312,14 @@
 }
 
 .result-name {
-  font-size: var(--text-3xl);
+  font-size: var(--text-2xl);
   font-weight: 700;
   background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: var(--space-sm);
+  overflow-wrap: anywhere;
 }
 
 .result-date {
@@ -271,9 +335,13 @@
 }
 
 .score-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: var(--border-radius-sm);
 }
 
 .score-label {
@@ -283,7 +351,8 @@
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--text-secondary);
-  min-width: 100px;
+  min-width: 0;
+  line-height: 1.45;
 }
 
 .score-label__icon { font-size: 1.1rem; }
@@ -292,16 +361,17 @@
   display: flex;
   gap: 3px;
   font-size: 1.1rem;
+  white-space: nowrap;
 }
 
 .star-filled { color: var(--star-filled); }
 .star-empty  { color: var(--star-empty); }
 
-/* ── 3. Lucky Section ── */
+/* ── 3. Lucky Section (mobile-first) ── */
 .lucky-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
 }
 
 @media (min-width: 640px) {
@@ -319,30 +389,81 @@
   border-radius: var(--border-radius-sm);
   padding: var(--space-md) var(--space-sm);
   transition: border-color var(--transition-fast);
+  min-width: 0;
+  min-height: 116px;
 }
 
-.lucky-item:hover { border-color: var(--border-color-strong); }
+@media (hover: hover) {
+  .lucky-item:hover { border-color: var(--border-color-strong); }
+}
 
 .lucky-item__icon   { font-size: 1.5rem; }
 .lucky-item__label  { font-size: var(--text-xs); color: var(--text-muted); letter-spacing: 0.03em; }
-.lucky-item__value  { font-size: var(--text-base); font-weight: 700; color: var(--color-primary-light); }
+.lucky-item__value  { font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-light); line-height: 1.45; overflow-wrap: anywhere; }
 
 .lucky-item--gemstone { padding-top: var(--space-sm); }
 
 .lucky-item__thumb {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
   border-radius: 50%;
   border: 1px solid var(--border-color-strong);
   margin-bottom: 2px;
 }
 
+/* ── Tarot card flip animation ── */
+.tarot-card-flip {
+  perspective: 600px;
+  cursor: pointer;
+  align-self: center;
+}
+
+.tarot-card-flip__inner {
+  position: relative;
+  width: 160px;
+  height: 240px;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.tarot-card-flip--revealed .tarot-card-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-flip__back,
+.tarot-card-flip__front {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-card-flip__front {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-flip__back.tarot-card-art {
+  background: linear-gradient(135deg, #4a0e7e, #7b2d8b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+/* ── Empty state for activities ── */
+.activities-empty {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
 /* ── 4. Tarot Section ── */
 .tarot-layout {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-md);
 }
 
 @media (min-width: 640px) {
@@ -361,9 +482,10 @@
 }
 
 .tarot-card-art {
-  width: 160px;
-  height: 240px;
-  min-width: 160px;
+  width: min(160px, 54vw);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  min-width: 0;
   background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
   border-radius: var(--border-radius-md);
   border: 1px solid var(--border-color-strong);
@@ -421,7 +543,7 @@
 
 .tarot-field-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-sm);
   margin-bottom: var(--space-md);
 }
@@ -460,12 +582,16 @@
 
 .tarot-advice__icon { margin-right: 4px; }
 
-/* ── 5. Numerology Section ── */
+/* ── 5. Numerology Section (mobile-first) ── */
 .numerology-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
   text-align: center;
+}
+
+@media (min-width: 480px) {
+  .numerology-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 .numerology-item__label {
@@ -484,8 +610,8 @@
 /* ── 6. Name Numerology Section ── */
 .name-numerology-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
 }
 
 @media (min-width: 640px) {
@@ -498,6 +624,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
   padding: var(--space-md) var(--space-sm);
+  min-width: 0;
 }
 
 .name-numerology-item__label {
@@ -522,14 +649,17 @@
 /* ── 7. Astrology Section ── */
 .astrology-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
 }
 
 .astrology-item {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-sm);
 }
 
 .astrology-item__label {
@@ -546,25 +676,25 @@
 
 /* ── 8. Reading Section ── */
 .reading-paragraph {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   color: var(--text-primary);
-  line-height: 2;
-  letter-spacing: 0.02em;
+  line-height: 1.9;
+  letter-spacing: 0;
 }
 
 /* ── 9. Advice Section ── */
 .advice-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   list-style: none;
 }
 
 .advice-item {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-md);
-  font-size: var(--text-base);
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
   color: var(--text-primary);
   line-height: 1.6;
 }
@@ -583,7 +713,7 @@
 }
 
 .quote-text {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   color: var(--color-primary-light);
   line-height: 1.8;
   font-style: italic;
@@ -602,7 +732,7 @@
 .share-buttons {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
 @media (min-width: 480px) {
@@ -625,9 +755,13 @@
   flex: 1;
   text-decoration: none;
   color: #ffffff;
+  min-height: 48px;
+  line-height: 1.4;
 }
 
-.share-btn:hover  { transform: translateY(-2px); opacity: 0.9; }
+@media (hover: hover) {
+  .share-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+}
 .share-btn:active { transform: translateY(0); }
 .share-btn:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 
@@ -639,4 +773,70 @@
 .error-banner--global {
   margin: var(--space-md);
   text-align: center;
+}
+
+#retry-btn {
+  margin-top: var(--space-sm);
+}
+
+@media (min-width: 480px) {
+  .prediction-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tarot-field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .name-numerology-grid,
+  .astrology-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  #result-container {
+    padding-top: var(--space-lg);
+  }
+
+  .result-section {
+    margin-bottom: var(--space-lg);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-lg);
+  }
+
+  .result-section--header {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .result-name {
+    font-size: var(--text-3xl);
+  }
+
+  .summary-score {
+    font-size: var(--text-lg);
+  }
+
+  .energy-row {
+    grid-template-columns: minmax(90px, 120px) 1fr 44px;
+  }
+
+  .energy-bar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .energy-row__percent {
+    grid-column: 3;
+  }
+
+  .reading-paragraph {
+    font-size: var(--text-base);
+    line-height: 2;
+  }
+
+  .advice-item,
+  .quote-text {
+    font-size: var(--text-base);
+  }
 }
