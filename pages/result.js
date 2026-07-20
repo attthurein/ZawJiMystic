@@ -32,6 +32,11 @@ const MM_MONTHS = [
   'ဇူလိုင်', 'သြဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ',
 ];
 
+function getTodayDateKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function safeGetStorage(key) {
   try {
     const item = sessionStorage.getItem(key);
@@ -40,6 +45,15 @@ function safeGetStorage(key) {
     console.warn('sessionStorage read failed:', e);
     return null;
   }
+}
+
+function clearExpiredCache() {
+  try {
+    const data = safeGetStorage('userData');
+    if (data && data.dateKey !== getTodayDateKey()) {
+      sessionStorage.removeItem('userData');
+    }
+  } catch { /* ignore */ }
 }
 
 function showLoading(show) {
@@ -460,6 +474,9 @@ document.getElementById('retry-btn')?.addEventListener('click', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Clear expired cache (previous day's data)
+  clearExpiredCache();
+
   // 1. Try sessionStorage first (normal flow from index.html form)
   let userData = safeGetStorage('userData');
 

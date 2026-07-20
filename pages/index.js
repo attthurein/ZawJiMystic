@@ -11,6 +11,11 @@
 import { initForm } from '../components/Form.js';
 import { initAnalytics, trackEvent } from '../assets/js/analytics.js';
 
+function getTodayDateKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function safeSetStorage(key, value) {
   try {
     sessionStorage.setItem(key, JSON.stringify(value));
@@ -19,6 +24,20 @@ function safeSetStorage(key, value) {
     console.warn('sessionStorage unavailable:', e);
     return false;
   }
+}
+
+function isCacheExpired(data) {
+  return !data || data.dateKey !== getTodayDateKey();
+}
+
+function clearExpiredCache() {
+  try {
+    const raw = sessionStorage.getItem('userData');
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (isCacheExpired(data)) sessionStorage.removeItem('userData');
+    }
+  } catch { /* ignore */ }
 }
 
 function showLoading() {
@@ -42,7 +61,7 @@ function startCalculation(userData) {
   const MIN_DISPLAY_MS = 1200; // minimum loading animation time (UX feel)
   const startTime = Date.now();
 
-  const stored = safeSetStorage('userData', { ...userData, timestamp: Date.now() });
+  const stored = safeSetStorage('userData', { ...userData, dateKey: getTodayDateKey(), timestamp: Date.now() });
   if (!stored) {
     // sessionStorage failed — show error and re-enable form
     const banner = document.getElementById('form-error-banner');
@@ -73,6 +92,7 @@ function startCalculation(userData) {
 
 function prefillFormFromStorage() {
   try {
+    clearExpiredCache();
     const raw = sessionStorage.getItem('userData');
     if (!raw) return;
     const data = JSON.parse(raw);
