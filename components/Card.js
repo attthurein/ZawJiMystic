@@ -15,7 +15,7 @@ export function renderCard(tarotCard) {
   back.className = 'tarot-card-flip__back tarot-card-art';
   back.innerHTML = `
     <span class="tarot-card-art__emoji">🔮</span>
-    <span style="font-size: var(--text-xs); color: var(--text-secondary);">ကတ်ဖွင့်ရန်</span>
+    <span class="tarot-card-flip__hint">ကတ်ဖွင့်ရန်</span>
   `;
 
   /* Card front (the actual card art) */

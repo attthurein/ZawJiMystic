@@ -1,8 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  calculateOverallScore,
-  calculateTimeline,
-} from '../engine/score.js';
+import { calculateOverallScore, calculateTimeline } from '../engine/score.js';
 
 describe('calculateOverallScore', () => {
   it('returns 0-100 range', () => {

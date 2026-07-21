@@ -3,6 +3,8 @@
  * Myanmar reading paragraph + deterministic advice + quote generation
  */
 
+import { loadJson } from './utils.js';
+
 const DEFAULT_ADVICE = [
   'ဒီနေ့ ကိုယ်တိုင်ဦးဆောင်၍ ဆောင်ရွက်ပါ',
   'သတိထား၍ တစ်ဆင့်ချင်း ဆောင်ရွက်ပါ',
@@ -31,9 +33,8 @@ const PERSONAL_DAY_MEANINGS = {
 
 export async function getAdvice(lifePath, weekdayIndex) {
   try {
-    const response = await fetch('data/advice.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadJson('data/advice.json');
+    if (!data) throw new Error('Failed to load');
 
     // Master Numbers use their own keys (11, 22, 33) if present,
     // otherwise fall back to their reduced digit equivalent.
@@ -54,9 +55,8 @@ export async function getAdvice(lifePath, weekdayIndex) {
 
 export async function getQuote(lifePath, weekdayIndex) {
   try {
-    const response = await fetch('data/quotes.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadJson('data/quotes.json');
+    if (!data) throw new Error('Failed to load');
     const quotes = data.quotes;
     if (!quotes || quotes.length === 0) throw new Error('Empty quotes list');
     const index = (lifePath + weekdayIndex) % quotes.length;
@@ -95,9 +95,8 @@ const DEFAULT_PREDICTIONS = {
 export async function getCategoryPredictions(lifePath, tarotCard) {
   let lifePathPredictions;
   try {
-    const response = await fetch('data/predictions.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadJson('data/predictions.json');
+    if (!data) throw new Error('Failed to load');
     lifePathPredictions = data.life_path_predictions?.[String(lifePath)] || DEFAULT_PREDICTIONS;
   } catch (error) {
     console.warn('Failed to load data/predictions.json:', error);
@@ -120,9 +119,8 @@ const DEFAULT_ACTIVITIES = {
 
 export async function getActivities(personalDay) {
   try {
-    const response = await fetch('data/activities.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadJson('data/activities.json');
+    if (!data) throw new Error('Failed to load');
     const activities = data.personal_day_activities?.[String(personalDay)];
     return activities || DEFAULT_ACTIVITIES;
   } catch (error) {
@@ -133,9 +131,8 @@ export async function getActivities(personalDay) {
 
 export async function getSummary(lifePath, overallScore) {
   try {
-    const response = await fetch('data/themes.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadJson('data/themes.json');
+    if (!data) throw new Error('Failed to load');
 
     const band = scoreBand(overallScore);
     const theme = data.life_path_themes?.[String(lifePath)] || DEFAULT_SUMMARY.theme;
@@ -151,15 +148,15 @@ export async function getSummary(lifePath, overallScore) {
 
 // ─── Life Path personality tones ──────────────────────────────────────────
 const LIFE_PATH_TONE = {
-  1:  'ဦးဆောင်မှုစွမ်းရည်နှင့် ရဲရင့်ခြင်းသည် သင်၏အဓိကအားသာချက်ဖြစ်သည်',
-  2:  'ပူးပေါင်းဆောင်ရွက်မှုနှင့် သည်းခံခြင်းသည် သင့်ဘဝ၏ အဓိကအားဖြစ်သည်',
-  3:  'ဖန်တီးမှုစွမ်းရည်နှင့် ဆက်သွယ်ပြောဆိုနိုင်မှုသည် သင့်ကို ထူးခြားစေသည်',
-  4:  'စနစ်ကျပြီး မြဲမြံစွာ ကြိုးပမ်းခြင်းသည် သင်၏ခိုင်မာသောအခြေခံဖြစ်သည်',
-  5:  'လွတ်လပ်မှုနှင့် ပြောင်းလဲမှုကို ကြိုဆိုသော သင်သည် ဘဝ၏နယ်ပယ်သစ်များကို ဖွင့်လှစ်တတ်သည်',
-  6:  'မိသားစုနှင့် ချစ်ခြင်းမေတ္တာကို ဦးစားပေးသော သင်သည် ဆက်ဆံရေးတွင် ထူးချွန်သည်',
-  7:  'တွေးခေါ်ဆင်ခြင်မှုနှင့် ဝိညာဉ်ရေးရှာဖွေမှုသည် သင်၏ကိုယ်ရည်ကိုယ်သွေးကို ပုံဖော်ပေးသည်',
-  8:  'အာဏာနှင့် ဘဏ္ဍာရေးဦးဆောင်မှုသည် သင်၏ဘဝဦးတည်ချက်ဖြစ်သည်',
-  9:  'ကရုဏာတရားနှင့် လူသားချင်းစာနာမှုသည် သင်ယူရမည့်ဘဝသင်ခန်းစာဖြစ်သည်',
+  1: 'ဦးဆောင်မှုစွမ်းရည်နှင့် ရဲရင့်ခြင်းသည် သင်၏အဓိကအားသာချက်ဖြစ်သည်',
+  2: 'ပူးပေါင်းဆောင်ရွက်မှုနှင့် သည်းခံခြင်းသည် သင့်ဘဝ၏ အဓိကအားဖြစ်သည်',
+  3: 'ဖန်တီးမှုစွမ်းရည်နှင့် ဆက်သွယ်ပြောဆိုနိုင်မှုသည် သင့်ကို ထူးခြားစေသည်',
+  4: 'စနစ်ကျပြီး မြဲမြံစွာ ကြိုးပမ်းခြင်းသည် သင်၏ခိုင်မာသောအခြေခံဖြစ်သည်',
+  5: 'လွတ်လပ်မှုနှင့် ပြောင်းလဲမှုကို ကြိုဆိုသော သင်သည် ဘဝ၏နယ်ပယ်သစ်များကို ဖွင့်လှစ်တတ်သည်',
+  6: 'မိသားစုနှင့် ချစ်ခြင်းမေတ္တာကို ဦးစားပေးသော သင်သည် ဆက်ဆံရေးတွင် ထူးချွန်သည်',
+  7: 'တွေးခေါ်ဆင်ခြင်မှုနှင့် ဝိညာဉ်ရေးရှာဖွေမှုသည် သင်၏ကိုယ်ရည်ကိုယ်သွေးကို ပုံဖော်ပေးသည်',
+  8: 'အာဏာနှင့် ဘဏ္ဍာရေးဦးဆောင်မှုသည် သင်၏ဘဝဦးတည်ချက်ဖြစ်သည်',
+  9: 'ကရုဏာတရားနှင့် လူသားချင်းစာနာမှုသည် သင်ယူရမည့်ဘဝသင်ခန်းစာဖြစ်သည်',
   11: 'မြင့်မားသောဩဇာနှင့် ဝိညာဉ်ရေးအလင်းကိုမြင်နိုင်မှုသည် သင်၏ထူးခြားသောစွမ်းရည်ဖြစ်သည်',
   22: 'ကြီးမားသောစီမံကိန်းများကို လက်တွေ့အကောင်အထည်ဖော်သော သင်သည် မာစတာတည်ဆောက်သူ (Master Builder) ဖြစ်သည်',
   33: 'ကရုဏာတရား၏သခင် (Master Teacher) အဖြစ် အခြားသူများ ကောင်းကျိုးအတွက် ဦးဆောင်ကူညီသော သင်သည် ဘဝ၏စစ်မှန်သောဆရာဖြစ်သည်',
@@ -167,56 +164,53 @@ const LIFE_PATH_TONE = {
 
 // ─── Tarot arcana opening tone ─────────────────────────────────────────────
 function getTarotTone(tarotCard) {
+  if (!tarotCard) return 'Tarot ကတ်၏ အချက်အလက်ကို ဖတ်ရှု၍မရပါ';
   if (tarotCard.arcana === 'major') {
     return `Major Arcana မှ "${tarotCard.name_mm}" သည် ယနေ့ ကြီးမားသောလွှမ်းမိုးမှု ရှိနေပြီး ${tarotCard.meaning} ဟူသောနိမိတ်ကို ဆောင်ကြဉ်းပေးနေသည်`;
   }
   const suitMap = {
-    'Wands':     'မီးဓာတ်နှင့် လုပ်ငန်းဆောင်ရွက်မှု',
-    'Cups':      'ခံစားချက်နှင့် ဆက်ဆံရေး',
-    'Swords':    'ဉာဏ်ပညာနှင့် ဆုံးဖြတ်ချက်',
-    'Pentacles': 'ပစ္စည်းဥစ္စာနှင့် ဘဏ္ဍာရေး',
+    Wands: 'မီးဓာတ်နှင့် လုပ်ငန်းဆောင်ရွက်မှု',
+    Cups: 'ခံစားချက်နှင့် ဆက်ဆံရေး',
+    Swords: 'ဉာဏ်ပညာနှင့် ဆုံးဖြတ်ချက်',
+    Pentacles: 'ပစ္စည်းဥစ္စာနှင့် ဘဏ္ဍာရေး',
   };
-  const suitKey = Object.keys(suitMap).find(s => tarotCard.name.includes(s)) || '';
+  // Prefer explicit suit field; fall back to name-based detection for legacy data
+  const suitKey =
+    tarotCard.suit ||
+    Object.keys(suitMap).find((s) => tarotCard.name && tarotCard.name.includes(s)) ||
+    '';
   const suitDesc = suitMap[suitKey] || 'နေ့စဉ်ဘဝ';
   return `Minor Arcana မှ "${tarotCard.name_mm}" ကတ်သည် ယနေ့ ${suitDesc} နယ်ပယ်တွင် ${tarotCard.meaning} ဟူသောနိမိတ်ဖြင့် လမ်းညွှန်နေသည်`;
 }
 
 // ─── Mahabote energy description ──────────────────────────────────────────
 const MAHABOTE_DESC = {
-  'ကရုဏာ':    'ကရုဏာနှင့် ချစ်ကြည်မှုစွမ်းအင်',
-  'တာဝတိံသာ': 'နှောင်ဖွဲ့မှုနှင့် ဆက်သွယ်ရေးစွမ်းအင်',
-  'မနောဓာတ်':  'အတွင်းသဘောနှင့် ဖိစီးမှု ပြောင်းလဲနိုင်သောစွမ်းအင်',
-  'ဝိညာဉ်':   'ဝိညာဉ်ရေးနှင့် ဉာဏ်ထွင်မှုစွမ်းအင်',
-  'ကောသလ္လ': 'ကံကောင်းမှုနှင့် ပေါများခြင်းစွမ်းအင်',
-  'သုဓမ္မာ':   'ခေါင်းဆောင်မှုနှင့် တည်ငြိမ်သောစွမ်းအင်',
-  'အကုသိုလ်': 'ပြောင်းလဲမှုနှင့် မမျှော်လင့်သောဖြစ်ရပ်များဆိုင်ရာ စွမ်းအင်',
+  ကရုဏာ: 'ကရုဏာနှင့် ချစ်ကြည်မှုစွမ်းအင်',
+  တာဝတိံသာ: 'နှောင်ဖွဲ့မှုနှင့် ဆက်သွယ်ရေးစွမ်းအင်',
+  မနောဓာတ်: 'အတွင်းသဘောနှင့် ဖိစီးမှု ပြောင်းလဲနိုင်သောစွမ်းအင်',
+  ဝိညာဉ်: 'ဝိညာဉ်ရေးနှင့် ဉာဏ်ထွင်မှုစွမ်းအင်',
+  ကောသလ္လ: 'ကံကောင်းမှုနှင့် ပေါများခြင်းစွမ်းအင်',
+  သုဓမ္မာ: 'ခေါင်းဆောင်မှုနှင့် တည်ငြိမ်သောစွမ်းအင်',
+  အကုသိုလ်: 'ပြောင်းလဲမှုနှင့် မမျှော်လင့်သောဖြစ်ရပ်များဆိုင်ရာ စွမ်းအင်',
 };
 
 export async function generateReading(engineOutputs) {
-  const {
-    lifePath,
-    personalDay,
-    tarotCard,
-    astrologyData,
-    expressionNumber,
-  } = engineOutputs;
+  const { lifePath, personalDay, tarotCard, astrologyData, expressionNumber } = engineOutputs;
 
   const { weekday, mahabote, planet, weekdayIndex } = astrologyData;
 
-  const lpTone     = LIFE_PATH_TONE[lifePath] || `ဘဝလမ်းကြောင်း ${lifePath} ၏ ဉာဏ်ပညာဖြင့် ဆောင်ရွက်ပါ`;
-  const tarotTone  = getTarotTone(tarotCard);
+  const lpTone = LIFE_PATH_TONE[lifePath] || `ဘဝလမ်းကြောင်း ${lifePath} ၏ ဉာဏ်ပညာဖြင့် ဆောင်ရွက်ပါ`;
+  const tarotTone = getTarotTone(tarotCard);
   const mahaboteDesc = MAHABOTE_DESC[mahabote] || `${mahabote} ဆိုင်ရာ`;
-  const pdMeaning  = getPersonalDayMeaning(personalDay);
+  const pdMeaning = getPersonalDayMeaning(personalDay);
 
   // ─── Paragraph 1: Personal identity + Tarot
-  let paragraph =
-    `${lpTone}။ ` +
-    `${tarotTone}။ `;
+  let paragraph = `${lpTone}။ ` + `${tarotTone}။ `;
 
   // ─── Paragraph 2: Astrology + Personal Day
   paragraph +=
     `ထို့ပြင် သင်မွေးဖွားသည့် ${weekday}နေ့၏ ${planet}ဂြိုဟ်စွမ်းအင်ဖြစ်သော ${mahaboteDesc}သည် ` +
-    `ယနေ့၏ ကိုယ်ပိုင်နေ့ကိန်း (Personal Day ${personalDay}) နှင့် ဆက်စပ်နေပြီး ${pdMeaning}`;
+    `ယနေ့၏ ကိုယ်ပိုင်နေ့ကိန်းနှင့် ဆက်စပ်နေပြီး ${pdMeaning}`;
 
   // ─── Paragraph 3: Tarot advice (unique per card)
   if (tarotCard.advice) {
@@ -226,7 +220,7 @@ export async function generateReading(engineOutputs) {
   // ─── Paragraph 4 (conditional): Name Numerology
   if (expressionNumber) {
     paragraph +=
-      ` ထို့ပြင် သင်၏ အမည်ကိန်း (Expression Number ${expressionNumber}) ၏ စွမ်းအင်သည်လည်း ` +
+      ` ထို့ပြင် သင်၏ အမည်ကိန်း၏ စွမ်းအင်သည်လည်း ` +
       `ယနေ့ သင့်အပေါ် လွှမ်းမိုးနေပြီး ဘဝဦးတည်ချက်ကို ပိုမိုရှင်းလင်းစေမည်။`;
   }
 

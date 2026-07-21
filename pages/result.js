@@ -11,12 +11,18 @@
  *  - Global error handler
  */
 
+import { loadJson, clearExpiredCache } from '../engine/utils.js';
 import { getLifePathNumber, getTodayNumber, getPersonalDay } from '../engine/numerology.js';
 import { calculateNameNumerology } from '../engine/nameNumerology.js';
 import { loadTarotData, drawCard } from '../engine/tarot.js';
 import { getBirthdayWeekday, getAstrologyData } from '../engine/astrology.js';
 import { calculateScores, calculateOverallScore, calculateTimeline } from '../engine/score.js';
-import { generateReading, getSummary, getCategoryPredictions, getActivities } from '../engine/reading.js';
+import {
+  generateReading,
+  getSummary,
+  getCategoryPredictions,
+  getActivities,
+} from '../engine/reading.js';
 import { renderScoreSection } from '../components/Score.js';
 import { renderLuckySection } from '../components/Lucky.js';
 import { renderTarotSection } from '../components/Tarot.js';
@@ -25,17 +31,43 @@ import { renderPredictionSection } from '../components/Prediction.js';
 import { renderActivitiesSection } from '../components/Activities.js';
 import { renderEnergySection } from '../components/Energy.js';
 import { renderTimelineSection } from '../components/Timeline.js';
-import { initAnalytics, trackEvent } from '../assets/js/analytics.js';
+import {
+  getPersonality, getFortune, getBusiness, getMarriage, getFamily,
+  getEducation, getTravel, getProperty, getLegal, getFriends,
+  getOpportunities, getFaq,
+} from '../engine/detailedReading.js';
+import { renderPersonalitySection } from '../components/Personality.js';
+import { renderFortuneSection } from '../components/Fortune.js';
+import { renderBusinessSection } from '../components/Business.js';
+import { renderMarriageSection } from '../components/Marriage.js';
+import { renderFamilySection } from '../components/Family.js';
+import { renderEducationSection } from '../components/Education.js';
+import { renderTravelSection } from '../components/Travel.js';
+import { renderPropertySection } from '../components/Property.js';
+import { renderLegalSection } from '../components/Legal.js';
+import { renderFriendsSection } from '../components/Friends.js';
+import { renderOpportunitiesSection } from '../components/Opportunities.js';
+import { renderFaqSection } from '../components/Faq.js';
+import { initAnalytics, grantConsent, hasConsent, trackEvent } from '../assets/js/analytics.js';
+import { calculateAll } from '../engine/westernAstrology.js';
+import { calculateChineseAll } from '../engine/chineseZodiac.js';
+
+const STORAGE_KEY = 'userData';
 
 const MM_MONTHS = [
-  'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
-  'ဇူလိုင်', 'သြဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ',
+  'ဇန်နဝါရီ',
+  'ဖေဖော်ဝါရီ',
+  'မတ်',
+  'ဧပြီ',
+  'မေ',
+  'ဇွန်',
+  'ဇူလိုင်',
+  'သြဂုတ်',
+  'စက်တင်ဘာ',
+  'အောက်တိုဘာ',
+  'နိုဝင်ဘာ',
+  'ဒီဇင်ဘာ',
 ];
-
-function getTodayDateKey() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
 
 function safeGetStorage(key) {
   try {
@@ -45,15 +77,6 @@ function safeGetStorage(key) {
     console.warn('sessionStorage read failed:', e);
     return null;
   }
-}
-
-function clearExpiredCache() {
-  try {
-    const data = safeGetStorage('userData');
-    if (data && data.dateKey !== getTodayDateKey()) {
-      sessionStorage.removeItem('userData');
-    }
-  } catch { /* ignore */ }
 }
 
 function showLoading(show) {
@@ -74,6 +97,7 @@ function showErrorBanner(show = true) {
 
 function showToast(message, duration = 2500) {
   const toast = document.getElementById('toast');
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), duration);
@@ -92,6 +116,10 @@ function encodeUserDataToUrl(userData) {
       m: userData.month,
       y: userData.year,
       g: userData.gender || '',
+      h: userData.hour ?? 12,
+      i: userData.minute ?? 0,
+      la: userData.latitude ?? 16.8661,
+      lo: userData.longitude ?? 96.1951,
     };
     return btoa(encodeURIComponent(JSON.stringify(payload)));
   } catch {
@@ -111,10 +139,14 @@ function decodeUserDataFromUrl() {
     return {
       myanmarName: obj.n || '',
       englishName: obj.e || null,
-      day:   Number(obj.d),
+      day: Number(obj.d),
       month: Number(obj.m),
-      year:  Number(obj.y),
+      year: Number(obj.y),
       gender: obj.g || null,
+      hour: obj.h ?? 12,
+      minute: obj.i ?? 0,
+      latitude: obj.la ?? 16.8661,
+      longitude: obj.lo ?? 96.1951,
       timestamp: Date.now(),
     };
   } catch {
@@ -134,12 +166,6 @@ async function copyLink(userData) {
     const base = window.location.href.split('?')[0];
     window.prompt('လင့်ခ်ကို ကူးယူပါ:', base);
   }
-}
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
 }
 
 function renderHeader(userData) {
@@ -168,21 +194,21 @@ function renderNumerology(numerology) {
   const section = document.getElementById('section-numerology');
   const title = document.createElement('h2');
   title.className = 'section-title';
-  title.textContent = '🔢 ဂဏန်းဗေဒင် (Numerology)';
+  title.textContent = '🔢 ဂဏန်းဗေဒင်';
 
   const grid = document.createElement('div');
   grid.className = 'numerology-grid';
   grid.innerHTML = `
     <div class="numerology-item">
-      <div class="numerology-item__label">Life Path</div>
+      <div class="numerology-item__label">ဘဝလမ်းကြောင်း</div>
       <div class="numerology-item__value">${numerology.lifePath}</div>
     </div>
     <div class="numerology-item">
-      <div class="numerology-item__label">Today</div>
+      <div class="numerology-item__label">ယနေ့ဂဏန်း</div>
       <div class="numerology-item__value">${numerology.todayNumber}</div>
     </div>
     <div class="numerology-item">
-      <div class="numerology-item__label">Personal</div>
+      <div class="numerology-item__label">ကိုယ်ပိုင်နေ့ကိန်း</div>
       <div class="numerology-item__value">${numerology.personalDay}</div>
     </div>
   `;
@@ -201,16 +227,16 @@ function renderNameNumerology(nameNumerology, meanings) {
 
   const title = document.createElement('h2');
   title.className = 'section-title';
-  title.textContent = '✍️ နာမည်တွက်ကိန်း (Name Numerology)';
+  title.textContent = '✍️ နာမည်တွက်ကိန်း';
 
   const grid = document.createElement('div');
   grid.className = 'name-numerology-grid';
 
   const items = [
-    { label: 'Expression', value: nameNumerology.expression, meaning: meanings?.expression },
-    { label: 'Soul Urge', value: nameNumerology.soulUrge, meaning: meanings?.soul_urge },
-    { label: 'Personality', value: nameNumerology.personality, meaning: meanings?.personality },
-    { label: 'Name Number', value: nameNumerology.nameNumber, meaning: meanings?.name },
+    { label: 'ထုတ်ဖော်ကိန်း', value: nameNumerology.expression, meaning: meanings?.expression },
+    { label: 'စိတ်ဆန္ဒကိန်း', value: nameNumerology.soulUrge, meaning: meanings?.soul_urge },
+    { label: 'ပင်ကိုယ်ကိန်း', value: nameNumerology.personality, meaning: meanings?.personality },
+    { label: 'အမည်ကိန်း', value: nameNumerology.nameNumber, meaning: meanings?.name },
   ];
 
   items.forEach(({ label, value, meaning }) => {
@@ -337,9 +363,152 @@ function renderShare(userData) {
   section.appendChild(title);
   section.appendChild(buttons);
 
-  buttons.querySelector('.share-btn--facebook').addEventListener('click', () => trackEvent('reading_share', { method: 'facebook' }));
-  buttons.querySelector('.share-btn--telegram').addEventListener('click', () => trackEvent('reading_share', { method: 'telegram' }));
+  buttons
+    .querySelector('.share-btn--facebook')
+    .addEventListener('click', () => trackEvent('reading_share', { method: 'facebook' }));
+  buttons
+    .querySelector('.share-btn--telegram')
+    .addEventListener('click', () => trackEvent('reading_share', { method: 'telegram' }));
   document.getElementById('copy-link-btn').addEventListener('click', () => copyLink(userData));
+}
+
+function renderWesternAstrology(result) {
+  if (!result) {
+    const section = document.getElementById('section-western-astrology');
+    if (section) section.hidden = true;
+    return;
+  }
+  const section = document.getElementById('section-western-astrology');
+  section.hidden = false;
+  const h2 = document.createElement('h2');
+  h2.className = 'section-title';
+  h2.textContent = '♄ အနောက်တိုင်း ဗေဒင်';
+  section.appendChild(h2);
+
+  const pivot = document.createElement('div');
+  pivot.className = 'western-pivot';
+  pivot.innerHTML = `
+    <div class="western-pivot__item"><span class="western-pivot__label">☀ နေ (Sun)</span><span class="western-pivot__value">${result.sunSign.symbol} ${result.sunSign.name_mm}</span></div>
+    <div class="western-pivot__item"><span class="western-pivot__label">☽ လ (Moon)</span><span class="western-pivot__value">${result.moonSign.symbol} ${result.moonSign.name_mm}</span></div>
+    <div class="western-pivot__item"><span class="western-pivot__label">↑ ထွက်ရာ (Rising)</span><span class="western-pivot__value">${result.risingSign.symbol} ${result.risingSign.name_mm}</span></div>
+  `;
+  section.appendChild(pivot);
+
+  const details = document.createElement('details');
+  details.className = 'western-details';
+  const summary = document.createElement('summary');
+  summary.textContent = 'အသေးစိတ် ဂြိုဟ်ဇယားများ';
+  details.appendChild(summary);
+
+  const planetsSection = document.createElement('div');
+  planetsSection.className = 'western-subsection';
+  const pTitle = document.createElement('h3');
+  pTitle.textContent = 'ဂြိုဟ်များ၏ တည်နေရာ';
+  planetsSection.appendChild(pTitle);
+  const pGrid = document.createElement('div');
+  pGrid.className = 'western-planet-grid';
+  result.natalPlanets.forEach((p) => {
+    const item = document.createElement('div');
+    item.className = 'western-planet-item';
+    item.innerHTML = `
+      <div class="western-planet-item__symbol">${p.symbol}</div>
+      <div class="western-planet-item__name">${p.name_mm}</div>
+      <div class="western-planet-item__sign">${p.sign.symbol} ${p.sign.name_mm} ${p.sign.degreeStr}</div>
+      ${p.retrograde ? '<div class="western-planet-item__rx">℞</div>' : ''}
+    `;
+    pGrid.appendChild(item);
+  });
+  planetsSection.appendChild(pGrid);
+  details.appendChild(planetsSection);
+
+  if (result.aspects.length > 0) {
+    const aSection = document.createElement('div');
+    aSection.className = 'western-subsection';
+    const aTitle = document.createElement('h3');
+    aTitle.textContent = 'ဂြိုဟ်ဆက်သွယ်ချက်များ';
+    aSection.appendChild(aTitle);
+    const aList = document.createElement('div');
+    aList.className = 'western-aspect-list';
+    result.aspects.forEach((a) => {
+      if (a.exact || a.orb <= 3) {
+        const item = document.createElement('div');
+        item.className = 'western-aspect-item';
+        item.innerHTML = `<span>${a.p1Symbol} ${a.aspectName_mm} ${a.p2Symbol}</span><span class="western-aspect-item__orb">${a.symbol} ${a.angle}°</span>`;
+        aList.appendChild(item);
+      }
+    });
+    aSection.appendChild(aList);
+    details.appendChild(aSection);
+  }
+
+  if (result.transits.length > 0) {
+    const tSection = document.createElement('div');
+    tSection.className = 'western-subsection';
+    const tTitle = document.createElement('h3');
+    tTitle.textContent = 'ယနေ့ ဂြိုဟ်ရွေ့လျားမှု';
+    tSection.appendChild(tTitle);
+    const tList = document.createElement('div');
+    tList.className = 'western-aspect-list';
+    result.transits.forEach((t) => {
+      const item = document.createElement('div');
+      item.className = 'western-aspect-item';
+      item.innerHTML = `<span>${t.transitPlanetSymbol} ${t.aspect.aspectName_mm}</span><span class="western-aspect-item__orb">${t.transitSign.name_mm} (${t.aspect.symbol})</span>`;
+      tList.appendChild(item);
+    });
+    tSection.appendChild(tList);
+    details.appendChild(tSection);
+  }
+
+  if (result.houses.length > 0) {
+    const hSection = document.createElement('div');
+    hSection.className = 'western-subsection';
+    const hTitle = document.createElement('h3');
+    hTitle.textContent = 'အိမ်များ — ပထမအိမ် = ထွက်ရာ';
+    hSection.appendChild(hTitle);
+    const hGrid = document.createElement('div');
+    hGrid.className = 'western-houses-grid';
+    result.houses.forEach((h) => {
+      const item = document.createElement('div');
+      item.className = 'western-house-item';
+      item.innerHTML = `<div class="western-house-item__num">${h.num}</div><div class="western-house-item__sign">${h.sign.symbol} ${h.sign.name_mm}</div><div class="western-house-item__name">${h.name_mm}</div>`;
+      hGrid.appendChild(item);
+    });
+    hSection.appendChild(hGrid);
+    details.appendChild(hSection);
+  }
+
+  section.appendChild(details);
+}
+
+function renderChineseZodiac(result) {
+  const section = document.getElementById('section-chinese-zodiac');
+  section.hidden = false;
+  const h2 = document.createElement('h2');
+  h2.className = 'section-title';
+  h2.textContent = '🐉 တရုတ်ဗေဒင် (Chinese Zodiac)';
+  section.appendChild(h2);
+
+  const grid = document.createElement('div');
+  grid.className = 'chinese-grid';
+  grid.innerHTML = `
+    <div class="chinese-item">
+      <div class="chinese-item__label">ရာသီခွင်ကောင်</div>
+      <div class="chinese-item__value">${result.chineseZodiac.symbol} ${result.chineseZodiac.animal_mm} (${result.chineseZodiac.animal})</div>
+    </div>
+    <div class="chinese-item">
+      <div class="chinese-item__label">၀တ္ထုဓာတ် (Wu Xing)</div>
+      <div class="chinese-item__value">${result.wuXing.symbol} ${result.wuXing.element_mm} (${result.wuXing.element}) — ${result.wuXing.yinYang}</div>
+    </div>
+    <div class="chinese-item">
+      <div class="chinese-item__label">Heavenly Stem</div>
+      <div class="chinese-item__value">${result.heavenlyStem.stem}</div>
+    </div>
+    <div class="chinese-item">
+      <div class="chinese-item__label">Earthly Branch</div>
+      <div class="chinese-item__value">${result.earthlyBranch.branch}</div>
+    </div>
+  `;
+  section.appendChild(grid);
 }
 
 function safeRender(id, renderFn) {
@@ -389,12 +558,11 @@ async function initResultPage(userData) {
     let nameMeanings = null;
     if (nameNumerology) {
       try {
-        const resp = await fetch('data/nameNumerology.json');
-        if (resp.ok) {
-          const nnData = await resp.json();
-          nameMeanings = nnData.number_meanings?.[String(nameNumerology.expression)] || null;
-        }
-      } catch (_) { /* ignore */ }
+        const nnData = await loadJson('data/nameNumerology.json');
+        nameMeanings = nnData?.number_meanings?.[String(nameNumerology.expression)] || null;
+      } catch (e) {
+        console.warn('nameNumerology meanings fetch failed:', e);
+      }
     }
 
     const reading = await generateReading({
@@ -406,36 +574,94 @@ async function initResultPage(userData) {
       expressionNumber: nameNumerology ? nameNumerology.expression : null,
     });
 
+    let westernResult = null;
+    try {
+      westernResult = await calculateAll({
+        year: userData.year,
+        month: userData.month,
+        day: userData.day,
+        hour: userData.hour ?? 12,
+        minute: userData.minute ?? 0,
+        latitude: userData.latitude ?? 16.8661,
+        longitude: userData.longitude ?? 96.1951,
+      });
+    } catch (e) {
+      console.warn('Western Astrology failed:', e);
+    }
+
     renderHeader(userData);
-    safeRender('section-summary', () => renderSummarySection({
-      overallScore,
-      theme: summary.theme,
-      mood: summary.mood,
-      energy: summary.energy,
-    }));
+    safeRender('section-summary', () =>
+      renderSummarySection({
+        overallScore,
+        theme: summary.theme,
+        mood: summary.mood,
+        energy: summary.energy,
+      }),
+    );
     safeRender('section-scores', () => renderScoreSection(scores));
     safeRender('section-energy', () => renderEnergySection(scores));
     safeRender('section-timeline', () => renderTimelineSection(timeline));
-    safeRender('section-lucky', () => renderLuckySection({
-      number: astrologyData.luckyNumber,
-      color: astrologyData.luckyColor,
-      colorHex: astrologyData.luckyColorHex,
-      time: astrologyData.luckyTime,
-      direction: astrologyData.direction,
-      element: astrologyData.element,
-      flower: astrologyData.flower,
-      gemstone: astrologyData.gemstone,
-      gemstoneImage: astrologyData.gemstoneImage,
-    }));
+    safeRender('section-lucky', () =>
+      renderLuckySection({
+        number: astrologyData.luckyNumber,
+        color: astrologyData.luckyColor,
+        colorHex: astrologyData.luckyColorHex,
+        time: astrologyData.luckyTime,
+        direction: astrologyData.direction,
+        element: astrologyData.element,
+        flower: astrologyData.flower,
+        gemstone: astrologyData.gemstone,
+        gemstoneImage: astrologyData.gemstoneImage,
+      }),
+    );
     safeRender('section-tarot', () => renderTarotSection(tarotCard));
     safeRender('section-prediction', () => renderPredictionSection(predictions));
     safeRender('section-activities', () => renderActivitiesSection(activities));
     renderNumerology({ lifePath, todayNumber, personalDay });
     renderNameNumerology(nameNumerology, nameMeanings);
     renderAstrology(astrologyData);
+    let chineseResult = null;
+    try {
+      chineseResult = calculateChineseAll(userData.year, userData.month, userData.day);
+    } catch (e) {
+      console.warn('Chinese Astrology failed:', e);
+    }
+    if (westernResult) renderWesternAstrology(westernResult);
+    if (chineseResult) renderChineseZodiac(chineseResult);
     renderReading(reading.paragraph);
     renderAdvice(reading.advice);
     renderQuote(reading.quote);
+
+    const dailyOpts = { personalDay, tarotCard, astrologyData };
+
+    const [personality, fortune, business, marriage, family, education, travel, property, legal, friends, opportunities, faq] = await Promise.all([
+      getPersonality(lifePath, dailyOpts),
+      getFortune(lifePath, dailyOpts),
+      getBusiness(lifePath, dailyOpts),
+      getMarriage(lifePath, dailyOpts),
+      getFamily(lifePath, dailyOpts),
+      getEducation(lifePath, dailyOpts),
+      getTravel(lifePath, dailyOpts),
+      getProperty(lifePath, dailyOpts),
+      getLegal(lifePath, dailyOpts),
+      getFriends(lifePath, dailyOpts),
+      getOpportunities(lifePath, dailyOpts),
+      getFaq(lifePath, dailyOpts),
+    ]);
+
+    safeRender('section-personality', () => renderPersonalitySection(personality));
+    safeRender('section-fortune', () => renderFortuneSection(fortune));
+    safeRender('section-business', () => renderBusinessSection(business));
+    safeRender('section-marriage', () => renderMarriageSection(marriage));
+    safeRender('section-family', () => renderFamilySection(family));
+    safeRender('section-education', () => renderEducationSection(education));
+    safeRender('section-travel', () => renderTravelSection(travel));
+    safeRender('section-property', () => renderPropertySection(property));
+    safeRender('section-legal', () => renderLegalSection(legal));
+    safeRender('section-friends', () => renderFriendsSection(friends));
+    safeRender('section-opportunities', () => renderOpportunitiesSection(opportunities));
+    safeRender('section-faq', () => renderFaqSection(faq));
+
     renderShare(userData);
 
     trackEvent('reading_complete', {
@@ -468,17 +694,23 @@ window.addEventListener('error', (event) => {
 });
 
 document.getElementById('retry-btn')?.addEventListener('click', () => {
-  const userData = safeGetStorage('userData') || decodeUserDataFromUrl();
+  const userData = safeGetStorage(STORAGE_KEY) || decodeUserDataFromUrl();
   if (userData) initResultPage(userData);
   else window.location.replace('index.html');
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Hide cookie banner if consent already given
+  if (hasConsent()) {
+    const banner = document.getElementById('cookie-banner');
+    if (banner) banner.hidden = true;
+  }
+
   // Clear expired cache (previous day's data)
-  clearExpiredCache();
+  clearExpiredCache(STORAGE_KEY);
 
   // 1. Try sessionStorage first (normal flow from index.html form)
-  let userData = safeGetStorage('userData');
+  let userData = safeGetStorage(STORAGE_KEY);
 
   // 2. Fallback: try URL param ?r=<base64> (shared link flow)
   if (!userData) {
@@ -491,8 +723,21 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  initAnalytics();
-  trackEvent('screen_view', { screen_name: 'result' });
+  // Cookie consent handler
+  const cookieBtn = document.getElementById('cookie-accept');
+  if (cookieBtn) {
+    cookieBtn.addEventListener('click', () => {
+      grantConsent();
+      document.getElementById('cookie-banner').hidden = true;
+      initAnalytics();
+    });
+  }
+
+  // Only init analytics + fire screen_view if consent has been granted
+  if (hasConsent()) {
+    initAnalytics();
+    trackEvent('screen_view', { screen_name: 'result' });
+  }
 
   initResultPage(userData).catch((error) => {
     console.warn('Failed to render result page:', error);

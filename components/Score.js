@@ -18,6 +18,11 @@ export function renderStars(count) {
 }
 
 export function renderScoreSection(scores) {
+  if (!scores) {
+    const fallback = document.createElement('div');
+    fallback.hidden = true;
+    return fallback;
+  }
   const section = document.createElement('div');
 
   const title = document.createElement('h2');
@@ -40,8 +45,12 @@ export function renderScoreSection(scores) {
     starsEl.className = 'score-stars';
     const count = scores[key] || 3;
     starsEl.innerHTML =
-      '<span class="star-filled">' + '★'.repeat(count) + '</span>' +
-      '<span class="star-empty">' + '☆'.repeat(5 - count) + '</span>';
+      '<span class="star-filled">' +
+      '★'.repeat(count) +
+      '</span>' +
+      '<span class="star-empty">' +
+      '☆'.repeat(5 - count) +
+      '</span>';
 
     row.appendChild(labelEl);
     row.appendChild(starsEl);

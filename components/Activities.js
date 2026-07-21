@@ -3,7 +3,7 @@
  * Good For Today / Things to Avoid list renderer
  */
 
-export function renderActivitiesSection({ good, avoid }) {
+export function renderActivitiesSection({ good, avoid } = {}) {
   const section = document.createElement('div');
 
   const title = document.createElement('h2');

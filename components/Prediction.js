@@ -11,6 +11,11 @@ const CATEGORIES = [
 ];
 
 export function renderPredictionSection(predictions) {
+  if (!predictions) {
+    const fallback = document.createElement('div');
+    fallback.hidden = true;
+    return fallback;
+  }
   const section = document.createElement('div');
 
   const title = document.createElement('h2');

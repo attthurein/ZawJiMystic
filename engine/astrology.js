@@ -3,6 +3,8 @@
  * UTC-safe birthday weekday calculation + Myanmar Astrology lookup
  */
 
+import { loadJson } from './utils.js';
+
 function pad(n, width) {
   return String(n).padStart(width, '0');
 }
@@ -33,9 +35,8 @@ const DEFAULT_ASTROLOGY = {
 
 export async function getAstrologyData(weekdayIndex) {
   try {
-    const response = await fetch('data/astrology.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadJson('data/astrology.json');
+    if (!data) throw new Error('Failed to load');
     const entry = data.weekdays.find((w) => w.index === weekdayIndex);
     if (!entry) throw new Error(`No weekday entry for index ${weekdayIndex}`);
 

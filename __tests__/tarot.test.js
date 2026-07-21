@@ -32,4 +32,15 @@ describe('drawCard', () => {
     const single = [{ id: 0, name: 'Only' }];
     expect(drawCard(single, 3).id).toBe(0);
   });
+
+  it('returns fallback card for empty deck', () => {
+    const card = drawCard([], 3);
+    expect(card).toBeDefined();
+    expect(card.name).toBe('The Star');
+  });
+
+  it('returns fallback card for null/undefined deck', () => {
+    expect(drawCard(null, 3)).toBeDefined();
+    expect(drawCard(undefined, 3)).toBeDefined();
+  });
 });

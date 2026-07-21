@@ -65,6 +65,10 @@ describe('getNameNumber', () => {
   it('handles single name', () => {
     expect(getNameNumber('JOHN')).toBe(2);
   });
+
+  it('handles leading/trailing spaces without returning 0', () => {
+    expect(getNameNumber('  JOHN  ')).toBe(2);
+  });
 });
 
 describe('calculateNameNumerology', () => {

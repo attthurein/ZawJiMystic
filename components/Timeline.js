@@ -13,6 +13,11 @@ const SLOTS = [
 ];
 
 export function renderTimelineSection(timeline) {
+  if (!timeline) {
+    const fallback = document.createElement('div');
+    fallback.hidden = true;
+    return fallback;
+  }
   const section = document.createElement('div');
 
   const title = document.createElement('h2');

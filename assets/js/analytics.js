@@ -8,12 +8,32 @@
 
 const GA_MEASUREMENT_ID = 'G-4W63LF29CR';
 
+const CONSENT_KEY = 'zawji_analytics_consent';
+
+export function hasConsent() {
+  if (typeof localStorage === 'undefined') return false;
+  return localStorage.getItem(CONSENT_KEY) === 'true';
+}
+
+export function grantConsent() {
+  if (typeof localStorage === 'undefined') return;
+  localStorage.setItem(CONSENT_KEY, 'true');
+}
+
 export function initAnalytics() {
   if (window.__zawjiAnalyticsInit) return;
+
+  if (!hasConsent()) {
+    console.info('[analytics] Waiting for consent — GA not loaded.');
+    return;
+  }
+
   window.__zawjiAnalyticsInit = true;
 
   if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === 'G-XXXXXXXXXX') {
-    console.warn('[analytics] GA_MEASUREMENT_ID not configured — events will be logged to console only.');
+    console.warn(
+      '[analytics] GA_MEASUREMENT_ID not configured — events will be logged to console only.',
+    );
   }
 
   const script = document.createElement('script');
@@ -22,7 +42,9 @@ export function initAnalytics() {
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
   window.gtag('js', new Date());
   window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
 }

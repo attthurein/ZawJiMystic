@@ -9,12 +9,10 @@
  */
 
 import { initForm } from '../components/Form.js';
-import { initAnalytics, trackEvent } from '../assets/js/analytics.js';
+import { initAnalytics, grantConsent, hasConsent, trackEvent } from '../assets/js/analytics.js';
+import { getTodayDateKey, clearExpiredCache } from '../engine/utils.js';
 
-function getTodayDateKey() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
+const STORAGE_KEY = 'userData';
 
 function safeSetStorage(key, value) {
   try {
@@ -26,27 +24,15 @@ function safeSetStorage(key, value) {
   }
 }
 
-function isCacheExpired(data) {
-  return !data || data.dateKey !== getTodayDateKey();
-}
-
-function clearExpiredCache() {
-  try {
-    const raw = sessionStorage.getItem('userData');
-    if (raw) {
-      const data = JSON.parse(raw);
-      if (isCacheExpired(data)) sessionStorage.removeItem('userData');
-    }
-  } catch { /* ignore */ }
-}
-
 function showLoading() {
   const overlay = document.getElementById('loading-overlay');
   overlay.classList.add('visible');
   overlay.setAttribute('aria-hidden', 'false');
   document
     .querySelectorAll('#reading-form input, #reading-form select, #reading-form button')
-    .forEach((el) => { el.disabled = true; });
+    .forEach((el) => {
+      el.disabled = true;
+    });
   // Move focus to loading overlay for screen readers
   const loadingText = overlay.querySelector('.loading-text');
   if (loadingText) loadingText.focus();
@@ -61,17 +47,28 @@ function startCalculation(userData) {
   const MIN_DISPLAY_MS = 1200; // minimum loading animation time (UX feel)
   const startTime = Date.now();
 
-  const stored = safeSetStorage('userData', { ...userData, dateKey: getTodayDateKey(), timestamp: Date.now() });
+  const stored = safeSetStorage(STORAGE_KEY, {
+    ...userData,
+    hour: userData.hour ?? 12,
+    minute: userData.minute ?? 0,
+    latitude: userData.latitude ?? 16.8661,
+    longitude: userData.longitude ?? 96.1951,
+    dateKey: getTodayDateKey(),
+    timestamp: Date.now(),
+  });
   if (!stored) {
     // sessionStorage failed — show error and re-enable form
     const banner = document.getElementById('form-error-banner');
     if (banner) {
-      banner.textContent = 'ဘရောင်ဇာ သိမ်းဆည်းမှု မရနိုင်ပါ။ ကိုယ်ရေးကိုယ်တာမုဒ်ဖြင့် ဖွင့်ထားပါက ပုံမှန်စနစ်ဖြင့် ကြိုးစားပါ။';
+      banner.textContent =
+        'ဘရောင်ဇာ သိမ်းဆည်းမှု မရနိုင်ပါ။ ကိုယ်ရေးကိုယ်တာမုဒ်ဖြင့် ဖွင့်ထားပါက ပုံမှန်စနစ်ဖြင့် ကြိုးစားပါ။';
       banner.hidden = false;
     }
     document
       .querySelectorAll('#reading-form input, #reading-form select, #reading-form button')
-      .forEach((el) => { el.disabled = false; });
+      .forEach((el) => {
+        el.disabled = false;
+      });
     const overlay = document.getElementById('loading-overlay');
     overlay.classList.remove('visible');
     overlay.setAttribute('aria-hidden', 'true');
@@ -92,8 +89,8 @@ function startCalculation(userData) {
 
 function prefillFormFromStorage() {
   try {
-    clearExpiredCache();
-    const raw = sessionStorage.getItem('userData');
+    clearExpiredCache(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
     const nameField = document.getElementById('myanmar-name');
@@ -109,16 +106,22 @@ function prefillFormFromStorage() {
     if (monthField && data.month) monthField.value = data.month;
     if (yearField && data.year) yearField.value = data.year;
     if (genderField && data.gender) genderField.value = data.gender;
-  } catch (e) {
+  } catch {
     // ignore
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Hide cookie banner if consent already given
+  if (hasConsent()) {
+    const banner = document.getElementById('cookie-banner');
+    if (banner) banner.hidden = true;
+  }
+
   initAnalytics();
-  trackEvent('screen_view', { screen_name: 'home' });
 
   const startBtn = document.getElementById('start-btn');
+  if (!startBtn) return;
   const heroSection = document.getElementById('hero-section');
   const inputSection = document.getElementById('input-section');
   const form = document.getElementById('reading-form');
@@ -131,6 +134,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   prefillFormFromStorage();
+
+  // Cookie consent handler
+  const cookieBtn = document.getElementById('cookie-accept');
+  if (cookieBtn) {
+    cookieBtn.addEventListener('click', () => {
+      grantConsent();
+      document.getElementById('cookie-banner').hidden = true;
+      initAnalytics();
+    });
+  }
 
   initForm(form, startCalculation);
 });

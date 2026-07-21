@@ -121,7 +121,14 @@ describe('validateForm', () => {
   });
 
   it('rejects all errors at once for completely empty data', () => {
-    const { valid, errors } = validateForm({ myanmarName: '', englishName: null, day: NaN, month: NaN, year: NaN, gender: null });
+    const { valid, errors } = validateForm({
+      myanmarName: '',
+      englishName: null,
+      day: NaN,
+      month: NaN,
+      year: NaN,
+      gender: null,
+    });
     expect(valid).toBe(false);
     expect(errors.myanmarName).toBeDefined();
     expect(errors.day).toBeDefined();

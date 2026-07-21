@@ -12,6 +12,11 @@ const CATEGORIES = [
 ];
 
 export function renderEnergySection(scores) {
+  if (!scores) {
+    const fallback = document.createElement('div');
+    fallback.hidden = true;
+    return fallback;
+  }
   const section = document.createElement('div');
 
   const title = document.createElement('h2');
@@ -31,7 +36,7 @@ export function renderEnergySection(scores) {
     row.innerHTML = `
       <span class="energy-row__label"><span>${icon}</span> ${label}</span>
       <div class="energy-bar" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
-        <div class="energy-bar__fill" style="transform:scaleX(${percent / 100})"></div>
+        <div class="energy-bar__fill" data-pct="${percent / 100}"></div>
       </div>
       <span class="energy-row__percent">${percent}%</span>
     `;

@@ -3,8 +3,10 @@
  * Tarot card data load + deterministic daily draw (seeded by lifePath + today's date)
  */
 
+import { loadJson } from './utils.js';
+
 const FALLBACK_CARD = {
-  id: 0,
+  id: 17,
   name: 'The Star',
   name_mm: 'ကြယ် ကတ်',
   arcana: 'major',
@@ -19,10 +21,8 @@ const FALLBACK_CARD = {
 
 export async function loadTarotData() {
   try {
-    const response = await fetch('data/tarot.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    if (!data.cards || data.cards.length === 0) {
+    const data = await loadJson('data/tarot.json');
+    if (!data || !data.cards || data.cards.length === 0) {
       return [FALLBACK_CARD];
     }
     return data.cards;
@@ -38,11 +38,9 @@ export async function loadTarotData() {
  * No crypto random — result is reproducible when sharing.
  */
 export function drawCard(cards, lifePath) {
+  if (!cards || cards.length === 0) return FALLBACK_CARD;
   const today = new Date();
-  const dateInt =
-    today.getFullYear() * 10000 +
-    (today.getMonth() + 1) * 100 +
-    today.getDate();
+  const dateInt = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
   const seed = (lifePath || 1) * 1000000 + dateInt;
   // Simple deterministic hash (mulberry32-inspired, no dependencies)
   let h = seed >>> 0;

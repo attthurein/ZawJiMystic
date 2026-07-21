@@ -4,6 +4,11 @@
  */
 
 export function renderLuckySection(luckyData) {
+  if (!luckyData) {
+    const fallback = document.createElement('div');
+    fallback.hidden = true;
+    return fallback;
+  }
   const section = document.createElement('div');
 
   const title = document.createElement('h2');
@@ -22,7 +27,7 @@ export function renderLuckySection(luckyData) {
     <div class="lucky-item">
       <span class="lucky-item__icon">🎨</span>
       <span class="lucky-item__label">ကံရောင်</span>
-      <span class="lucky-item__value" style="color:${luckyData.colorHex}">${luckyData.color}</span>
+      <span class="lucky-item__value lucky-item__value--color">${luckyData.color}</span>
     </div>
     <div class="lucky-item">
       <span class="lucky-item__icon">⏰</span>
@@ -52,6 +57,8 @@ export function renderLuckySection(luckyData) {
   `;
   if (luckyData.gemstoneImage) {
     const gemstoneItem = grid.querySelector('.lucky-item--gemstone');
+    if (!gemstoneItem) return section;
+    grid.style.setProperty('--lucky-color', luckyData.colorHex);
     const thumb = document.createElement('img');
     thumb.className = 'lucky-item__thumb';
     thumb.src = luckyData.gemstoneImage;

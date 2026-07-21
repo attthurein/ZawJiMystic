@@ -1,6 +1,6 @@
 # Pending / ဆက်လက်လုပ်ဆောင်ရန်ကျန်ရှိသည်များ
 
-Phase 1 MVP (`.kiro/specs/zawji-mystic/tasks.md`) + High/Medium Priority report enhancement — **အားလုံးပြီးစီးပါပြီ**။ အောက်ပါစာရင်းသည် ကျန်ရှိနေသေးသော Low Priority feature များနှင့် Future Phase scope ဖြစ်သည်။
+Phase 1 MVP + High/Medium Priority report enhancement + **12 detailed reading sections (Personality→FAQ)** — **အားလုံးပြီးစီးပါပြီ**။ အောက်ပါစာရင်းသည် ကျန်ရှိနေသေးသော Low Priority feature များနှင့် Future Phase scope ဖြစ်သည်။
 
 ## Low Priority (Report Structure အကြံပြုချက်မှ ကျန်ရှိသေးသည်)
 
@@ -60,24 +60,24 @@ Phase 1 MVP (`.kiro/specs/zawji-mystic/tasks.md`) + High/Medium Priority report 
 - [ ] Notification
 - [ ] PDF Report
 
-## Report Structure အကြံပြုချက်မှ မလုပ်ရသေးသော Category List (User မှ 2026-07-15 တွင် တင်ပြခဲ့သော extended category)
+## ✅ Completed — 12 Detailed Reading Sections (Phase 1.5)
 
-အောက်ပါ category ကြီးများသည် Full life-reading style app (paid astrology apps) scope ဖြစ်ပြီး Phase 1 daily-reading MVP scope အပြင်ဘက်ရောက်နေသည် — implement လုပ်ရန်ဆုံးဖြတ်ပါက data schema + engine algorithm အသစ်များ ဒီဇိုင်းဆွဲရန် လိုအပ်မည်:
+အောက်ပါ section ၁၂ ခုကို 2026-07-21 တွင် implement ပြီးစီးပြီဖြစ်သည်။ Life Path Number + Personal Day daily modifiers ဖြင့် တွက်ချက်သည်။ `engine/detailedReading.js` + `data/*.json` (12 files) + `components/*.js` (12 files) တွင် ရှိသည်။
 
-- ကိုယ်ရည်ကိုယ်သွေး (Personality) — အားသာချက်/အားနည်းချက်/စိတ်နေစိတ်ထား/ဆုံးဖြတ်ချက်ချပုံ
-- ကံကြမ္မာအခြေအနေ (Overall Fortune) — ရှေ့လများ/နှစ်များအတွင်းအပြောင်းအလဲ၊ သတိထားရမည့်ကာလ
-- စီးပွားရေး (Business) — ကိုယ်ပိုင်လုပ်ငန်း၊ ရင်းနှီးမြှုပ်နှံမှု၊ မိတ်ဖက်လုပ်ငန်း
-- အိမ်ထောင်ရေး (Marriage) — အိမ်ထောင်ကျချိန်၊ သားသမီးကံ
-- မိသားစု (Family) — မိဘ/ညီအစ်ကိုမောင်နှမ/ဆွေမျိုးဆက်ဆံရေး
-- ပညာရေး (Education) — စာမေးပွဲ/နိုင်ငံခြားပညာရေး/သင်တန်း
-- ခရီးသွားခြင်း (Travel) / နိုင်ငံခြားကံ (Foreign Luck) — PR/Visa
-- ပိုင်ဆိုင်မှု (Property) — အိမ်/မြေ/ကား/အမွေ
-- ဥပဒေရေးရာ (Legal Matters)
-- မိတ်ဆွေ/လုပ်ဖော်ကိုင်ဖက် — ယုံကြည်ရသူ/သတိထားရသူ
-- အခွင့်အရေးများ (Opportunities) — အန္တရာယ်ရှိနိုင်သောကာလ
-- Usage FAQ quick-answers (မေးခွန်း ၁၀ ခု — "အလုပ်ပြောင်းသင့်လား", "ဒီနှစ်စီးပွားရေးကောင်းမလား" စသည်)
+- ✅ ကိုယ်ရည်ကိုယ်သွေး (Personality)
+- ✅ ကံကြမ္မာအခြေအနေ (Overall Fortune)
+- ✅ စီးပွားရေး (Business)
+- ✅ အိမ်ထောင်ရေး (Marriage)
+- ✅ မိသားစု (Family)
+- ✅ ပညာရေး (Education)
+- ✅ ခရီးသွားခြင်း (Travel) / နိုင်ငံခြားကံ (Foreign Luck)
+- ✅ ပိုင်ဆိုင်မှု (Property)
+- ✅ ဥပဒေရေးရာ (Legal Matters)
+- ✅ မိတ်ဆွေ/လုပ်ဖော်ကိုင်ဖက် (Friends/Coworkers)
+- ✅ အခွင့်အရေးများ (Opportunities/Risks)
+- ✅ Usage FAQ (မေးခွန်း ၁၀ ခု)
 
 ## မှတ်ချက်
 
-- Phase 1 core engine + High/Medium Priority report structure ကို production-ready အဖြစ် သတ်မှတ်ထားပါသည်။
+- Phase 1 core engine + High/Medium Priority report structure + 12 detailed reading sections ကို production-ready အဖြစ် သတ်မှတ်ထားပါသည်။
 - ဤစာရင်းရှိ item များသည် scope ချဲ့ထွင်မှု (feature expansion) ဖြစ်ပြီး bug/defect မဟုတ်ပါ။

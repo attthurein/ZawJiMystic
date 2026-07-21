@@ -5,7 +5,7 @@
 
 import { renderStars } from './Score.js';
 
-export function renderSummarySection({ overallScore, theme, mood, energy }) {
+export function renderSummarySection({ overallScore, theme, mood, energy } = {}) {
   const section = document.createElement('div');
 
   const title = document.createElement('h2');

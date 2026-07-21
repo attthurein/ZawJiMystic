@@ -14,6 +14,11 @@ function toDigitNumber(raw) {
   return normalized === '' ? NaN : Number(normalized);
 }
 
+function toNum(raw) {
+  const n = toDigitNumber(raw);
+  return Number.isNaN(n) ? null : n;
+}
+
 function serializeForm(formEl) {
   const fd = new FormData(formEl);
   return {
@@ -23,6 +28,10 @@ function serializeForm(formEl) {
     month: toDigitNumber(fd.get('month')),
     year: toDigitNumber(fd.get('year')),
     gender: (fd.get('gender') || '').toString().trim() || null,
+    hour: toNum(fd.get('hour')),
+    minute: toNum(fd.get('minute')),
+    latitude: toNum(fd.get('latitude')),
+    longitude: toNum(fd.get('longitude')),
   };
 }
 
@@ -47,7 +56,9 @@ export function validateForm(data) {
   }
 
   if (!errors.day && !errors.month && !errors.year) {
-    const d = new Date(`${data.year}-${String(data.month).padStart(2, '0')}-${String(data.day).padStart(2, '0')}T00:00:00Z`);
+    const d = new Date(
+      `${data.year}-${String(data.month).padStart(2, '0')}-${String(data.day).padStart(2, '0')}T00:00:00Z`,
+    );
     if (Number.isNaN(d.getTime()) || d.getUTCDate() !== data.day) {
       errors.date = 'ဤမွေးနေ့ရက်စွဲ မတည်ရှိပါ';
     }
@@ -75,7 +86,13 @@ function clearFieldErrors() {
       el.removeAttribute('aria-invalid');
     }
   });
-  ['myanmar-name-error', 'dob-day-error', 'dob-month-error', 'dob-year-error', 'dob-combo-error'].forEach((id) => {
+  [
+    'myanmar-name-error',
+    'dob-day-error',
+    'dob-month-error',
+    'dob-year-error',
+    'dob-combo-error',
+  ].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.textContent = '';
   });
@@ -96,17 +113,43 @@ function setupFieldValidation(fieldId, name, formEl) {
     const errorId = fieldId + '-error';
 
     if (name === 'day' || name === 'month' || name === 'year') {
-      clearFieldErrors();
+      // Clear only DOB-related errors — leave non-DOB errors (e.g. myanmarName) intact
+      ['dob-day', 'dob-month', 'dob-year'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('error');
+          el.removeAttribute('aria-invalid');
+        }
+      });
+      ['dob-day-error', 'dob-month-error', 'dob-year-error', 'dob-combo-error'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
       const full = serializeForm(formEl);
       const fullResult = validateForm(full);
       if (fullResult.errors.day) showFieldError('dob-day', 'dob-day-error', fullResult.errors.day);
-      if (fullResult.errors.month) showFieldError('dob-month', 'dob-month-error', fullResult.errors.month);
-      if (fullResult.errors.year) showFieldError('dob-year', 'dob-year-error', fullResult.errors.year);
+      if (fullResult.errors.month)
+        showFieldError('dob-month', 'dob-month-error', fullResult.errors.month);
+      if (fullResult.errors.year)
+        showFieldError('dob-year', 'dob-year-error', fullResult.errors.year);
       if (fullResult.errors.date) {
         const comboEl = document.getElementById('dob-combo-error');
         if (comboEl) comboEl.textContent = fullResult.errors.date;
       }
-      if (fullResult.valid) clearFieldErrors();
+      if (fullResult.valid) {
+        // Only clear DOB again when valid (non-DOB errors preserved)
+        ['dob-day', 'dob-month', 'dob-year'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('error');
+            el.removeAttribute('aria-invalid');
+          }
+        });
+        ['dob-day-error', 'dob-month-error', 'dob-year-error', 'dob-combo-error'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '';
+        });
+      }
     } else {
       const prev = document.getElementById(errorId);
       if (prev) prev.textContent = '';
@@ -151,7 +194,8 @@ export function initForm(formEl, onSubmit) {
     const { valid, errors } = validateForm(data);
 
     if (!valid) {
-      if (errors.myanmarName) showFieldError('myanmar-name', 'myanmar-name-error', errors.myanmarName);
+      if (errors.myanmarName)
+        showFieldError('myanmar-name', 'myanmar-name-error', errors.myanmarName);
       if (errors.day) showFieldError('dob-day', 'dob-day-error', errors.day);
       if (errors.month) showFieldError('dob-month', 'dob-month-error', errors.month);
       if (errors.year) showFieldError('dob-year', 'dob-year-error', errors.year);

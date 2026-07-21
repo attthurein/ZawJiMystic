@@ -4,36 +4,54 @@
 
 /* ── Result Container ── */
 #result-container {
-  padding: var(--space-md) 0;
-  padding-bottom: var(--space-3xl);
+  padding: clamp(12px, 3.5vw, 20px) 0;
+  padding-bottom: clamp(32px, 8vw, 64px);
 }
 
 /* ── Result Sections ── */
 .result-section {
-  margin-bottom: var(--space-md);
+  margin-bottom: clamp(16px, 4vw, 24px);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-md);
+  padding: clamp(16px, 4.5vw, 24px);
   backdrop-filter: blur(8px);
   animation: fadeInUp 0.5s ease both;
   box-shadow: var(--shadow-card);
 }
 
 /* Staggered entrance delays — only 3 key sections for mobile perf */
-.result-section--header   { animation-delay: 0.0s; }
-.result-section--summary  { animation-delay: 0.1s; }
-.result-section--reading  { animation-delay: 0.2s; }
-.result-section--prediction { animation-delay: 0.25s; }
-.result-section--activities { animation-delay: 0.3s; }
+.result-section--header {
+  animation-delay: 0s;
+}
+.result-section--summary {
+  animation-delay: 0.1s;
+}
+.result-section--reading {
+  animation-delay: 0.2s;
+}
+.result-section--prediction {
+  animation-delay: 0.25s;
+}
+.result-section--activities {
+  animation-delay: 0.3s;
+}
 .result-section--advice,
 .result-section--quote,
 .result-breakdown,
-.result-section--share { animation-delay: 0.3s; }
+.result-section--share {
+  animation-delay: 0.3s;
+}
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Energy bar fill animation (transform-based for GPU perf) ── */
@@ -43,7 +61,9 @@
 }
 
 @keyframes energyFill {
-  from { transform: scaleX(0); }
+  from {
+    transform: scaleX(0);
+  }
 }
 
 /* ── Star pop animation (first star only for mobile perf) ── */
@@ -56,9 +76,15 @@
 }
 
 @keyframes starPop {
-  0%   { transform: scale(0); }
-  60%  { transform: scale(1.2); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* ── Overall Summary Section ── */
@@ -78,6 +104,12 @@
   flex-wrap: wrap;
 }
 
+.summary-score__stars {
+  font-size: var(--text-xl);
+  color: var(--color-accent, #fbbf24);
+  line-height: 1;
+}
+
 .summary-score__value {
   font-weight: 700;
   color: var(--text-primary);
@@ -92,17 +124,17 @@
 .summary-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
+  gap: 10px;
 }
 
 .summary-meta__item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-sm);
+  padding: 10px;
 }
 
 .summary-meta__label {
@@ -126,7 +158,7 @@
   background: var(--bg-card-alt, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-md);
+  padding: clamp(14px, 4vw, 20px);
   min-width: 0;
 }
 
@@ -138,6 +170,15 @@
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.5;
+}
+
+.prediction-card__icon {
+  font-size: var(--text-base);
+  line-height: 1;
+}
+
+.prediction-card__label {
+  font-size: var(--text-sm);
 }
 
 .prediction-card__text {
@@ -157,8 +198,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 42px;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm);
+  gap: 10px;
+  padding: 10px;
   background: rgba(255, 255, 255, 0.035);
   border-radius: var(--border-radius-sm);
 }
@@ -186,7 +227,14 @@
   height: 100%;
   background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
   border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
+.energy-bar__fill[data-pct="0.2"] { transform: scaleX(0.2); }
+.energy-bar__fill[data-pct="0.4"] { transform: scaleX(0.4); }
+.energy-bar__fill[data-pct="0.6"] { transform: scaleX(0.6); }
+.energy-bar__fill[data-pct="0.8"] { transform: scaleX(0.8); }
+.energy-bar__fill[data-pct="1"] { transform: scaleX(1); }
 
 .energy-row__percent {
   font-size: var(--text-xs);
@@ -209,7 +257,7 @@
   align-items: center;
   font-size: var(--text-sm);
   gap: var(--space-md);
-  padding: var(--space-sm);
+  padding: 10px;
   background: rgba(255, 255, 255, 0.035);
   border-radius: var(--border-radius-sm);
 }
@@ -219,6 +267,11 @@
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.timeline-row__stars {
+  color: var(--color-accent, #fbbf24);
+  white-space: nowrap;
 }
 
 /* ── Good For Today / Things to Avoid Section (mobile-first) ── */
@@ -232,6 +285,11 @@
   .activities-grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.activities-col {
+  display: flex;
+  flex-direction: column;
 }
 
 .activities-col__title {
@@ -251,17 +309,17 @@
 .activities-list li {
   font-size: var(--text-sm);
   color: var(--text-secondary);
-  padding: var(--space-xs) 0 var(--space-xs) var(--space-sm);
+  padding: 6px 0 6px var(--space-sm);
   border-left: 2px solid var(--border-color);
   line-height: 1.7;
 }
 
 .activities-col--good .activities-list li {
-  border-left-color: #4ade80;
+  border-left-color: var(--color-success);
 }
 
 .activities-col--avoid .activities-list li {
-  border-left-color: #f87171;
+  border-left-color: var(--color-error);
 }
 
 /* ── Breakdown (collapsible) ── */
@@ -300,7 +358,7 @@
 /* ── 1. Header Section ── */
 .result-section--header {
   text-align: center;
-  padding: var(--space-lg) var(--space-md);
+  padding: clamp(20px, 5vw, 32px) clamp(16px, 4.5vw, 24px);
   background: linear-gradient(135deg, rgba(157, 78, 221, 0.18), rgba(45, 212, 191, 0.08));
   border-color: var(--border-color-strong);
 }
@@ -338,8 +396,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm);
+  gap: 10px;
+  padding: 10px;
   background: rgba(255, 255, 255, 0.035);
   border-radius: var(--border-radius-sm);
 }
@@ -355,7 +413,9 @@
   line-height: 1.45;
 }
 
-.score-label__icon { font-size: 1.1rem; }
+.score-label__icon {
+  font-size: 1.1rem;
+}
 
 .score-stars {
   display: flex;
@@ -364,8 +424,12 @@
   white-space: nowrap;
 }
 
-.star-filled { color: var(--star-filled); }
-.star-empty  { color: var(--star-empty); }
+.star-filled {
+  color: var(--star-filled);
+}
+.star-empty {
+  color: var(--star-empty);
+}
 
 /* ── 3. Lucky Section (mobile-first) ── */
 .lucky-grid {
@@ -375,7 +439,9 @@
 }
 
 @media (min-width: 640px) {
-  .lucky-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .lucky-grid {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
 }
 
 .lucky-item {
@@ -383,25 +449,45 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-xs);
+  gap: 6px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-md) var(--space-sm);
+  padding: calc(var(--space-md) - 2px) clamp(10px, 3.5vw, 16px);
   transition: border-color var(--transition-fast);
   min-width: 0;
   min-height: 116px;
 }
 
 @media (hover: hover) {
-  .lucky-item:hover { border-color: var(--border-color-strong); }
+  .lucky-item:hover {
+    border-color: var(--border-color-strong);
+  }
 }
 
-.lucky-item__icon   { font-size: 1.5rem; }
-.lucky-item__label  { font-size: var(--text-xs); color: var(--text-muted); letter-spacing: 0.03em; }
-.lucky-item__value  { font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-light); line-height: 1.45; overflow-wrap: anywhere; }
+.lucky-item__icon {
+  font-size: 1.5rem;
+}
+.lucky-item__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+.lucky-item__value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-light);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 
-.lucky-item--gemstone { padding-top: var(--space-sm); }
+.lucky-item__value--color {
+  color: var(--lucky-color, var(--color-primary-light));
+}
+
+.lucky-item--gemstone {
+  padding-top: var(--space-sm);
+}
 
 .lucky-item__thumb {
   width: 64px;
@@ -450,6 +536,11 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
+}
+
+.tarot-card-flip__hint {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
 }
 
 /* ── Empty state for activities ── */
@@ -501,7 +592,10 @@
   overflow: hidden;
 }
 
-.tarot-card-art__emoji { font-size: 2.5rem; margin-bottom: var(--space-xs); }
+.tarot-card-art__emoji {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-xs);
+}
 
 .tarot-card-art__img {
   width: 100%;
@@ -519,7 +613,9 @@
   letter-spacing: 0.03em;
 }
 
-.tarot-card-info { flex: 1; }
+.tarot-card-info {
+  flex: 1;
+}
 
 .tarot-card-name {
   font-size: var(--text-xl);
@@ -552,7 +648,7 @@
   background: var(--bg-card-alt, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-sm);
+  padding: 10px;
 }
 
 .tarot-field-card__header {
@@ -577,10 +673,12 @@
   background: rgba(157, 78, 221, 0.08);
   border-left: 2px solid var(--color-primary);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-sm);
+  padding: 10px;
 }
 
-.tarot-advice__icon { margin-right: 4px; }
+.tarot-advice__icon {
+  margin-right: 4px;
+}
 
 /* ── 5. Numerology Section (mobile-first) ── */
 .numerology-grid {
@@ -591,7 +689,17 @@
 }
 
 @media (min-width: 480px) {
-  .numerology-grid { grid-template-columns: repeat(3, 1fr); }
+  .numerology-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.numerology-item {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: clamp(12px, 3.5vw, 16px) 10px;
 }
 
 .numerology-item__label {
@@ -615,7 +723,9 @@
 }
 
 @media (min-width: 640px) {
-  .name-numerology-grid { grid-template-columns: repeat(4, 1fr); }
+  .name-numerology-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .name-numerology-item {
@@ -623,7 +733,7 @@
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-md) var(--space-sm);
+  padding: clamp(12px, 3.5vw, 16px) 10px;
   min-width: 0;
 }
 
@@ -656,10 +766,10 @@
 .astrology-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   background: rgba(255, 255, 255, 0.035);
   border-radius: var(--border-radius-sm);
-  padding: var(--space-sm);
+  padding: 10px;
 }
 
 .astrology-item__label {
@@ -720,8 +830,12 @@
   margin-bottom: var(--space-sm);
 }
 
-.quote-text::before { content: '"'; }
-.quote-text::after  { content: '"'; }
+.quote-text::before {
+  content: '"';
+}
+.quote-text::after {
+  content: '"';
+}
 
 .quote-author {
   font-size: var(--text-sm);
@@ -736,7 +850,9 @@
 }
 
 @media (min-width: 480px) {
-  .share-buttons { flex-direction: row; }
+  .share-buttons {
+    flex-direction: row;
+  }
 }
 
 .share-btn {
@@ -751,7 +867,9 @@
   font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
   flex: 1;
   text-decoration: none;
   color: #ffffff;
@@ -760,14 +878,28 @@
 }
 
 @media (hover: hover) {
-  .share-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+  .share-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
 }
-.share-btn:active { transform: translateY(0); }
-.share-btn:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.share-btn:active {
+  transform: translateY(0);
+}
+.share-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
 
-.share-btn--facebook { background: #1877f2; }
-.share-btn--telegram { background: #26a5e4; }
-.share-btn--copy     { background: var(--color-primary); }
+.share-btn--facebook {
+  background: #1877f2;
+}
+.share-btn--telegram {
+  background: #26a5e4;
+}
+.share-btn--copy {
+  background: var(--color-primary);
+}
 
 /* ── Global Error Banner ── */
 .error-banner--global {
@@ -793,6 +925,348 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ── Western Astrology Section ── */
+.western-pivot {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+@media (min-width: 480px) {
+  .western-pivot {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.western-pivot__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+
+.western-pivot__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.western-pivot__value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-light);
+  line-height: 1.4;
+}
+
+.western-details {
+  margin-top: var(--space-sm);
+}
+
+.western-details summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: var(--space-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--space-sm);
+  user-select: none;
+}
+
+.western-subsection {
+  margin-bottom: var(--space-md);
+}
+
+.western-subsection h3 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.western-planet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: var(--space-xs);
+}
+
+.western-planet-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-xs);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  text-align: center;
+}
+
+.western-planet-item__symbol {
+  font-size: 1.3rem;
+}
+
+.western-planet-item__name {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.western-planet-item__sign {
+  font-size: var(--text-xs);
+  color: var(--color-primary-light);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.western-planet-item__rx {
+  font-size: var(--text-xs);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.western-aspect-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.western-aspect-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  gap: var(--space-sm);
+}
+
+.western-aspect-item__orb {
+  color: var(--color-primary-light);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.western-houses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: var(--space-xs);
+}
+
+.western-house-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: var(--space-xs);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+
+.western-house-item__num {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.western-house-item__sign {
+  font-size: var(--text-xxs, 0.65rem);
+  color: var(--color-primary-light);
+  font-weight: 600;
+}
+
+.western-house-item__name {
+  font-size: var(--text-xxs, 0.6rem);
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+/* ── Chinese Zodiac Section ── */
+.chinese-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.chinese-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+
+.chinese-item__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.chinese-item__value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* ── New Detailed Reading Sections ── */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 480px) {
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.detail-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: clamp(12px, 3.5vw, 16px);
+}
+
+.detail-card--strength {
+  border-left: 3px solid var(--color-success);
+}
+
+.detail-card--weakness {
+  border-left: 3px solid var(--color-error);
+}
+
+.detail-card__header {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-light);
+  margin-bottom: var(--space-sm);
+  line-height: 1.5;
+}
+
+.detail-card__text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.detail-list li {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: 4px 0 4px var(--space-sm);
+  border-left: 2px solid var(--color-primary);
+  line-height: 1.6;
+}
+
+.detail-text-block {
+  margin-top: var(--space-md);
+}
+
+.detail-text-block:first-of-type {
+  margin-top: 0;
+}
+
+.detail-text-block p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.detail-text-block__label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary-light);
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-xs);
+}
+
+.caution-block {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* ── FAQ Section ── */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+}
+
+.faq-item[open] {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.faq-item__question {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: var(--space-sm) var(--space-md);
+  user-select: none;
+  line-height: 1.5;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__answer {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: 0 var(--space-md) var(--space-sm);
+  line-height: 1.7;
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-sm);
+}
+
+/* ── Staggered animation for new sections ── */
+.result-section--personality { animation-delay: 0.3s; }
+.result-section--fortune { animation-delay: 0.32s; }
+.result-section--business { animation-delay: 0.34s; }
+.result-section--marriage { animation-delay: 0.36s; }
+.result-section--family { animation-delay: 0.38s; }
+.result-section--education { animation-delay: 0.4s; }
+.result-section--travel { animation-delay: 0.42s; }
+.result-section--property { animation-delay: 0.44s; }
+.result-section--legal { animation-delay: 0.46s; }
+.result-section--friends { animation-delay: 0.48s; }
+.result-section--opportunities { animation-delay: 0.5s; }
+.result-section--faq { animation-delay: 0.52s; }
 
 @media (min-width: 640px) {
   #result-container {

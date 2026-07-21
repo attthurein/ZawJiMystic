@@ -1,0 +1,539 @@
+{
+  "zodiac": [
+    {
+      "id": "aries",
+      "name": "Aries",
+      "name_mm": "မိဿ",
+      "symbol": "♈",
+      "element": "Fire",
+      "element_mm": "မီး",
+      "quality": "Cardinal",
+      "ruler": "Mars",
+      "meaning": "Brave, confident, impulsive leader",
+      "meaning_mm": "ရဲရင့်ပြီး ယုံကြည်မှုရှိကာ ချက်ချင်းလုပ်ဆောင်တတ်သူ"
+    },
+    {
+      "id": "taurus",
+      "name": "Taurus",
+      "name_mm": "ပြိဿ",
+      "symbol": "♉",
+      "element": "Earth",
+      "element_mm": "မြေ",
+      "quality": "Fixed",
+      "ruler": "Venus",
+      "meaning": "Patient, reliable, sensual, stubborn",
+      "meaning_mm": "သည်းခံတတ်ပြီး စိတ်ချရကာ ခေါင်းမာတတ်သူ"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "name_mm": "မေထုန်",
+      "symbol": "♊",
+      "element": "Air",
+      "element_mm": "လေ",
+      "quality": "Mutable",
+      "ruler": "Mercury",
+      "meaning": "Adaptable, curious, communicative",
+      "meaning_mm": "လိုက်လျောညီထွေရှိပြီး သိချင်စိတ်ပြင်းထန်ကာ ပြောဆိုဆက်သွယ်မှုကောင်းသူ"
+    },
+    {
+      "id": "cancer",
+      "name": "Cancer",
+      "name_mm": "ကရကဋ်",
+      "symbol": "♋",
+      "element": "Water",
+      "element_mm": "ရေ",
+      "quality": "Cardinal",
+      "ruler": "Moon",
+      "meaning": "Nurturing, emotional, intuitive",
+      "meaning_mm": "ပြုစုတတ်ပြီး စိတ်ခံစားချက်ပြင်းထန်ကာ ပင်ကိုယ်သိစိတ်ရှိသူ"
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "name_mm": "သိဟ်",
+      "symbol": "♌",
+      "element": "Fire",
+      "element_mm": "မီး",
+      "quality": "Fixed",
+      "ruler": "Sun",
+      "meaning": "Creative, warm, generous, dramatic",
+      "meaning_mm": "တီထွင်ဖန်တီးတတ်ပြီး ရက်ရောကာ ဇာတ်ဆန်တတ်သူ"
+    },
+    {
+      "id": "virgo",
+      "name": "Virgo",
+      "name_mm": "ကန်",
+      "symbol": "♍",
+      "element": "Earth",
+      "element_mm": "မြေ",
+      "quality": "Mutable",
+      "ruler": "Mercury",
+      "meaning": "Analytical, hardworking, practical",
+      "meaning_mm": "ဆန်းစစ်တတ်ပြီး လုံ့လဝီရိယရှိကာ လက်တွေ့ကျသူ"
+    },
+    {
+      "id": "libra",
+      "name": "Libra",
+      "name_mm": "တူ",
+      "symbol": "♎",
+      "element": "Air",
+      "element_mm": "လေ",
+      "quality": "Cardinal",
+      "ruler": "Venus",
+      "meaning": "Diplomatic, fair-minded, social",
+      "meaning_mm": "သံတမန်စိတ်ရှိပြီး မျှတတဲ့သဘောထားရှိကာ လူမှုဆက်ဆံရေးကောင်းသူ"
+    },
+    {
+      "id": "scorpio",
+      "name": "Scorpio",
+      "name_mm": "ဗြိစ္ဆာ",
+      "symbol": "♏",
+      "element": "Water",
+      "element_mm": "ရေ",
+      "quality": "Fixed",
+      "ruler": "Pluto",
+      "meaning": "Passionate, resourceful, determined",
+      "meaning_mm": "စိတ်အားထက်သန်ပြီး လိမ္မာပါးနပ်ကာ ဇွဲရှိသူ"
+    },
+    {
+      "id": "sagittarius",
+      "name": "Sagittarius",
+      "name_mm": "ဓနု",
+      "symbol": "♐",
+      "element": "Fire",
+      "element_mm": "မီး",
+      "quality": "Mutable",
+      "ruler": "Jupiter",
+      "meaning": "Adventurous, optimistic, philosophical",
+      "meaning_mm": "စွန့်စားတတ်ပြီး အကောင်းမြင်ကာ အတွေးအခေါ်ရှိသူ"
+    },
+    {
+      "id": "capricorn",
+      "name": "Capricorn",
+      "name_mm": "မကာရ",
+      "symbol": "♑",
+      "element": "Earth",
+      "element_mm": "မြေ",
+      "quality": "Cardinal",
+      "ruler": "Saturn",
+      "meaning": "Disciplined, ambitious, responsible",
+      "meaning_mm": "စည်းကမ်းရှိပြီး ရည်မှန်းချက်ကြီးကာ တာဝန်ယူတတ်သူ"
+    },
+    {
+      "id": "aquarius",
+      "name": "Aquarius",
+      "name_mm": "ကုံ",
+      "symbol": "♒",
+      "element": "Air",
+      "element_mm": "လေ",
+      "quality": "Fixed",
+      "ruler": "Uranus",
+      "meaning": "Innovative, humanitarian, independent",
+      "meaning_mm": "ဆန်းသစ်တီထွင်တတ်ပြီး လူသားချင်းစာနာကာ လွတ်လပ်သူ"
+    },
+    {
+      "id": "pisces",
+      "name": "Pisces",
+      "name_mm": "မိန်",
+      "symbol": "♓",
+      "element": "Water",
+      "element_mm": "ရေ",
+      "quality": "Mutable",
+      "ruler": "Neptune",
+      "meaning": "Compassionate, artistic, intuitive",
+      "meaning_mm": "ကရုဏာထားတတ်ပြီး အနုပညာဆန်ကာ ပင်ကိုယ်သိစိတ်ရှိသူ"
+    }
+  ],
+  "planets": [
+    {
+      "key": "Sun",
+      "name": "Sun",
+      "name_mm": "နေ",
+      "symbol": "☉",
+      "rules": "Leo",
+      "meaning": "Ego, identity, vitality, life force",
+      "meaning_mm": "အတ္တ၊ ကိုယ်ပိုင်လက္ခဏာ၊ အသက်စွမ်းအား"
+    },
+    {
+      "key": "Moon",
+      "name": "Moon",
+      "name_mm": "လ",
+      "symbol": "☽",
+      "rules": "Cancer",
+      "meaning": "Emotions, intuition, habits, subconscious",
+      "meaning_mm": "စိတ်ခံစားချက်၊ ပင်ကိုယ်သိစိတ်၊ အလေ့အထ"
+    },
+    {
+      "key": "Mercury",
+      "name": "Mercury",
+      "name_mm": "ဗုဒ္ဓဟူး",
+      "symbol": "☿",
+      "rules": "Gemini & Virgo",
+      "meaning": "Communication, intellect, logic, travel",
+      "meaning_mm": "ဆက်သွယ်ရေး၊ အသိဉာဏ်၊ ယုတ္တိဗေဒ"
+    },
+    {
+      "key": "Venus",
+      "name": "Venus",
+      "name_mm": "သောကြာ",
+      "symbol": "♀",
+      "rules": "Taurus & Libra",
+      "meaning": "Love, beauty, money, pleasure",
+      "meaning_mm": "အချစ်၊ အလှတရား၊ ငွေကြေး"
+    },
+    {
+      "key": "Mars",
+      "name": "Mars",
+      "name_mm": "အင်္ဂါ",
+      "symbol": "♂",
+      "rules": "Aries",
+      "meaning": "Action, energy, aggression, desire",
+      "meaning_mm": "လုပ်ဆောင်မှု၊ စွမ်းအင်၊ အလိုဆန္ဒ"
+    },
+    {
+      "key": "Jupiter",
+      "name": "Jupiter",
+      "name_mm": "ကြာသပတေး",
+      "symbol": "♃",
+      "rules": "Sagittarius",
+      "meaning": "Luck, expansion, optimism, wisdom",
+      "meaning_mm": "ကံတရား၊ ချဲ့ထွင်မှု၊ ဉာဏ်ပညာ"
+    },
+    {
+      "key": "Saturn",
+      "name": "Saturn",
+      "name_mm": "စနေ",
+      "symbol": "♄",
+      "rules": "Capricorn",
+      "meaning": "Discipline, responsibility, limitation, karma",
+      "meaning_mm": "စည်းကမ်း၊ တာဝန်၊ ကံကြမ္မာ"
+    },
+    {
+      "key": "Uranus",
+      "name": "Uranus",
+      "name_mm": "ယူရေနပ်",
+      "symbol": "♅",
+      "rules": "Aquarius",
+      "meaning": "Innovation, rebellion, awakening, change",
+      "meaning_mm": "ဆန်းသစ်မှု၊ ပုန်ကန်မှု၊ ပြောင်းလဲမှု"
+    },
+    {
+      "key": "Neptune",
+      "name": "Neptune",
+      "name_mm": "နက်ပကျွန်း",
+      "symbol": "♆",
+      "rules": "Pisces",
+      "meaning": "Dreams, illusion, spirituality, intuition",
+      "meaning_mm": "အိပ်မက်၊ ထင်ယောင်ထင်မှား၊ နာမ်တရား"
+    },
+    {
+      "key": "Pluto",
+      "name": "Pluto",
+      "name_mm": "ပလူတို",
+      "symbol": "♇",
+      "rules": "Scorpio",
+      "meaning": "Transformation, power, rebirth, subconscious",
+      "meaning_mm": "ပြောင်းလဲမှု၊ စွမ်းအား၊ ပြန်လည်မွေးဖွားမှု"
+    }
+  ],
+  "houses": [
+    {
+      "num": 1,
+      "name": "Self",
+      "name_mm": "ကိုယ်ပိုင်လက္ခဏာ",
+      "meaning": "Personality, appearance, how others see you",
+      "meaning_mm": "ကိုယ်ရည်ကိုယ်သွေး၊ ရုပ်အဆင်း၊ သူတစ်ပါးမြင်ပုံ"
+    },
+    {
+      "num": 2,
+      "name": "Money",
+      "name_mm": "ငွေကြေးနှင့်ပိုင်ဆိုင်မှု",
+      "meaning": "Finances, possessions, values, self-worth",
+      "meaning_mm": "ငွေကြေး၊ ပစ္စည်းဥစ္စာ၊ တန်ဖိုးထားမှု"
+    },
+    {
+      "num": 3,
+      "name": "Communication",
+      "name_mm": "ဆက်သွယ်ရေးနှင့်သင်ယူမှု",
+      "meaning": "Communication, siblings, short trips, learning",
+      "meaning_mm": "ဆက်သွယ်ရေး၊ မောင်နှမ၊ ခရီးတို"
+    },
+    {
+      "num": 4,
+      "name": "Home & Family",
+      "name_mm": "အိမ်နှင့်မိသားစု",
+      "meaning": "Home, family, roots, emotional foundation",
+      "meaning_mm": "အိမ်၊ မိသားစု၊ အမြစ်တွယ်ရာ"
+    },
+    {
+      "num": 5,
+      "name": "Pleasure",
+      "name_mm": "ပျော်ရွှင်မှုနှင့်ဖန်တီးမှု",
+      "meaning": "Romance, children, creativity, hobbies",
+      "meaning_mm": "အချစ်ရေး၊ ကလေးများ၊ တီထွင်ဖန်တီးမှု"
+    },
+    {
+      "num": 6,
+      "name": "Health",
+      "name_mm": "ကျန်းမာရေးနှင့်လုပ်ငန်း",
+      "meaning": "Health, daily work, service, routine",
+      "meaning_mm": "ကျန်းမာရေး၊ နေ့စဉ်လုပ်ငန်း၊ ပုံမှန်လုပ်ရိုးလုပ်စဉ်"
+    },
+    {
+      "num": 7,
+      "name": "Partnership",
+      "name_mm": "ပူးပေါင်းဆောင်ရွက်ခြင်း",
+      "meaning": "Marriage, business partnerships, open enemies",
+      "meaning_mm": "အိမ်ထောင်ရေး၊ စီးပွားရေးပူးပေါင်းမှု"
+    },
+    {
+      "num": 8,
+      "name": "Transformation",
+      "name_mm": "ပြောင်းလဲမှုနှင့်အမွေ",
+      "meaning": "Death, rebirth, inheritance, shared resources",
+      "meaning_mm": "သေခြင်း၊ ပြန်လည်မွေးဖွားခြင်း၊ အမွေ"
+    },
+    {
+      "num": 9,
+      "name": "Philosophy",
+      "name_mm": "အတွေးအခေါ်နှင့်ခရီးဝေး",
+      "meaning": "Higher education, philosophy, long journeys, beliefs",
+      "meaning_mm": "အဆင့်မြင့်ပညာ၊ အတွေးအခေါ်၊ နိုင်ငံခြားခရီး"
+    },
+    {
+      "num": 10,
+      "name": "Career",
+      "name_mm": "အလုပ်နှင့်ဂုဏ်သတင်း",
+      "meaning": "Career, reputation, public image, ambition",
+      "meaning_mm": "အသက်မွေးမှု၊ ဂုဏ်သတင်း၊ ရည်မှန်းချက်"
+    },
+    {
+      "num": 11,
+      "name": "Friends & Hopes",
+      "name_mm": "မိတ်ဆွေနှင့်မျှော်လင့်ချက်",
+      "meaning": "Friendships, groups, hopes, wishes",
+      "meaning_mm": "မိတ်ဆွေများ၊ အဖွဲ့အစည်းများ၊ မျှော်လင့်ချက်"
+    },
+    {
+      "num": 12,
+      "name": "Subconscious",
+      "name_mm": "မသိစိတ်နှင့်ရန်သူ",
+      "meaning": "Subconscious, secrets, solitude, hidden enemies",
+      "meaning_mm": "မသိစိတ်၊ လျှို့ဝှက်ချက်၊ တစ်ကိုယ်တည်းနေခြင်း"
+    }
+  ],
+  "aspects": [
+    {
+      "key": "conjunction",
+      "name": "Conjunction",
+      "name_mm": "တူညီခြင်း",
+      "symbol": "☌",
+      "meaning": "Intensity, fusion, strong focus",
+      "meaning_mm": "ပြင်းထန်မှု၊ ပေါင်းစပ်မှု၊ အာရုံစိုက်မှု"
+    },
+    {
+      "key": "sextile",
+      "name": "Sextile",
+      "name_mm": "ဆဌမမြောက်",
+      "symbol": "⚹",
+      "meaning": "Harmony, opportunity, ease",
+      "meaning_mm": "သဟဇာတ၊ အခွင့်အရေး"
+    },
+    {
+      "key": "square",
+      "name": "Square",
+      "name_mm": "လေးထောင့်",
+      "symbol": "□",
+      "meaning": "Challenge, tension, conflict",
+      "meaning_mm": "စိန်ခေါ်မှု၊ တင်းမာမှု"
+    },
+    {
+      "key": "trine",
+      "name": "Trine",
+      "name_mm": "သုံးထောင့်",
+      "symbol": "△",
+      "meaning": "Flow, talent, ease, luck",
+      "meaning_mm": "ချောမွေ့မှု၊ အရည်အချင်း"
+    },
+    {
+      "key": "opposition",
+      "name": "Opposition",
+      "name_mm": "တစ်ဖက်တစ်လှမ်း",
+      "symbol": "☍",
+      "meaning": "Awareness, balance, relationship",
+      "meaning_mm": "သတိထားမှု၊ ဟန်ချက်ညီမှု"
+    },
+    {
+      "key": "quincunx",
+      "name": "Quincunx",
+      "name_mm": "ငါးထောင့်",
+      "symbol": "⚻",
+      "meaning": "Adjustment, friction, health",
+      "meaning_mm": "ပြုပြင်ပြောင်းလဲမှု"
+    },
+    {
+      "key": "semisextile",
+      "name": "Semisextile",
+      "name_mm": "တစ်ဝက်ဆဌမ",
+      "symbol": "⚺",
+      "meaning": "Minor opportunity, subtle influence",
+      "meaning_mm": "အခွင့်အရေးငယ်"
+    },
+    {
+      "key": "semisquare",
+      "name": "Semisquare",
+      "name_mm": "တစ်ဝက်လေးထောင့်",
+      "symbol": "∠",
+      "meaning": "Minor friction, irritation",
+      "meaning_mm": "အနည်းငယ်တင်းမာမှု"
+    }
+  ],
+  "chineseZodiac": [
+    {
+      "animal": "Rat",
+      "animal_mm": "ကြွက်",
+      "symbol": "🐀",
+      "element": "Water",
+      "year": 2020,
+      "meaning": "Quick-witted, resourceful, versatile",
+      "meaning_mm": "ဉာဏ်ကွန်းပြီး လိမ္မာပါးနပ်ကာ ဘက်စုံစွမ်းဆောင်နိုင်"
+    },
+    {
+      "animal": "Ox",
+      "animal_mm": "နွား",
+      "symbol": "🐂",
+      "element": "Earth",
+      "year": 2021,
+      "meaning": "Diligent, dependable, strong, determined",
+      "meaning_mm": "လုံ့လဝီရိယရှိပြီး အားကိုးရကာ ဇွဲရှိ"
+    },
+    {
+      "animal": "Tiger",
+      "animal_mm": "ကျား",
+      "symbol": "🐅",
+      "element": "Wood",
+      "year": 2022,
+      "meaning": "Brave, competitive, confident, charismatic",
+      "meaning_mm": "ရဲရင့်ပြီး ပြိုင်ဆိုင်တတ်ကာ အသွင်ဆောင်မှုရှိ"
+    },
+    {
+      "animal": "Rabbit",
+      "animal_mm": "ယုန်",
+      "symbol": "🐇",
+      "element": "Wood",
+      "year": 2023,
+      "meaning": "Gentle, elegant, kind, artistic",
+      "meaning_mm": "နူးညံ့သိမ်မွေ့ပြီး အနုပညာဆန်"
+    },
+    {
+      "animal": "Dragon",
+      "animal_mm": "နဂါး",
+      "symbol": "🐉",
+      "element": "Earth",
+      "year": 2024,
+      "meaning": "Confident, ambitious, innovative, charismatic",
+      "meaning_mm": "ယုံကြည်မှုရှိပြီး ဆန်းသစ်တီထွင်တတ်"
+    },
+    {
+      "animal": "Snake",
+      "animal_mm": "မြွေ",
+      "symbol": "🐍",
+      "element": "Fire",
+      "year": 2025,
+      "meaning": "Intelligent, wise, mysterious, graceful",
+      "meaning_mm": "ဉာဏ်ရည်ထက်မြက်ပြီး လျှို့ဝှက်ဆန်းကြယ်"
+    },
+    {
+      "animal": "Horse",
+      "animal_mm": "မြင်း",
+      "symbol": "🐎",
+      "element": "Fire",
+      "year": 2026,
+      "meaning": "Energetic, independent, free-spirited",
+      "meaning_mm": "စွမ်းအင်ပြည့်ဝပြီး လွတ်လပ်မှုကိုနှစ်သက်"
+    },
+    {
+      "animal": "Goat",
+      "animal_mm": "ဆိတ်",
+      "symbol": "🐐",
+      "element": "Earth",
+      "year": 2027,
+      "meaning": "Calm, gentle, creative, empathetic",
+      "meaning_mm": "အေးဆေးပြီး ဖန်တီးနိုင်စွမ်းရှိ"
+    },
+    {
+      "animal": "Monkey",
+      "animal_mm": "မျောက်",
+      "symbol": "🐒",
+      "element": "Metal",
+      "year": 2028,
+      "meaning": "Clever, witty, curious, playful",
+      "meaning_mm": "ပါးနပ်လိမ္မာပြီး သိချင်စိတ်ပြင်းထန်"
+    },
+    {
+      "animal": "Rooster",
+      "animal_mm": "ကြက်",
+      "symbol": "🐓",
+      "element": "Metal",
+      "year": 2029,
+      "meaning": "Observant, hardworking, courageous, punctual",
+      "meaning_mm": "လေ့လာတတ်ပြီး အချိန်မှန်တတ်"
+    },
+    {
+      "animal": "Dog",
+      "animal_mm": "ခွေး",
+      "symbol": "🐕",
+      "element": "Earth",
+      "year": 2030,
+      "meaning": "Loyal, honest, reliable, protective",
+      "meaning_mm": "သစ္စာရှိပြီး ရိုးသားကာ အားကိုးရ"
+    },
+    {
+      "animal": "Pig",
+      "animal_mm": "ဝက်",
+      "symbol": "🐖",
+      "element": "Water",
+      "year": 2031,
+      "meaning": "Compassionate, generous, easygoing",
+      "meaning_mm": "ကရုဏာထားတတ်ပြီး ရက်ရောကာ ပေါ့ပေါ့ပါးပါးနေ"
+    }
+  ],
+  "wuXing": [
+    {
+      "element": "Wood",
+      "element_mm": "သစ်",
+      "symbol": "🌳",
+      "meaning": "Growth, creativity, flexibility",
+      "meaning_mm": "ကြီးထွားမှု၊ တီထွင်ဖန်တီးမှု၊ ပြောင်းလွယ်ပြင်လွယ်"
+    },
+    {
+      "element": "Fire",
+      "element_mm": "မီး",
+      "symbol": "🔥",
+      "meaning": "Passion, energy, transformation",
+      "meaning_mm": "စိတ်အားထက်သန်မှု၊ စွမ်းအင်၊ အသွင်ပြောင်းလဲမှု"
+    },
+    {
+      "element": "Earth",
+      "element_mm": "မြေ",
+      "symbol": "🌍",
+      "meaning": "Stability, nourishment, practicality",
+      "meaning_mm": "တည်ငြိမ်မှု၊ ထောက်ပံ့မှု၊ လက်တွေ့ကျမှု"
+    },
+    {
+      "element": "Metal",
+      "element_mm": "သတ္တု",
+      "symbol": "⚔️",
+      "meaning": "Strength, determination, precision",
+      "meaning_mm": "ခွန်အား၊ ပြတ်သားမှု၊ တိကျမှု"
+    },
+    {
+      "element": "Water",
+      "element_mm": "ရေ",
+      "symbol": "💧",
+      "meaning": "Wisdom, intuition, adaptability",
+      "meaning_mm": "ဉာဏ်ပညာ၊ ပင်ကိုယ်သိစိတ်၊ လိုက်လျောညီထွေရှိမှု"
+    }
+  ]
+}

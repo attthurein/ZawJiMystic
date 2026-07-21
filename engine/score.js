@@ -3,6 +3,8 @@
  * Love / Career / Money / Health / Luck star score calculation (1–5)
  */
 
+import { loadJson } from './utils.js';
+
 const CATEGORIES = ['love', 'career', 'money', 'health', 'luck'];
 
 const DEFAULT_SCORES = { love: 3, career: 3, money: 3, health: 3, luck: 3 };
@@ -23,19 +25,18 @@ export function calculateTimeline(lifePath, personalDay) {
   const base = personalDay;
   const lp = lifePath;
   return {
-    morning:   clamp(((base + lp)     % 5) + 1, 1, 5),
+    morning: clamp(((base + lp) % 5) + 1, 1, 5),
     afternoon: clamp(((base + lp * 2) % 5) + 1, 1, 5),
-    evening:   clamp(((base * 2 + lp) % 5) + 1, 1, 5),
-    night:     clamp(((base + lp + 3) % 5) + 1, 1, 5),
+    evening: clamp(((base * 2 + lp) % 5) + 1, 1, 5),
+    night: clamp(((base + lp + 3) % 5) + 1, 1, 5),
   };
 }
 
 export async function calculateScores(lifePath, todayNumber, tarotCard, mahabote) {
   let numerologyData;
   try {
-    const response = await fetch('data/numerology.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    numerologyData = await response.json();
+    numerologyData = await loadJson('data/numerology.json');
+    if (!numerologyData) throw new Error('Failed to load');
   } catch (error) {
     console.warn('Failed to load data/numerology.json:', error);
     return { ...DEFAULT_SCORES };
