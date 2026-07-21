@@ -27,7 +27,7 @@ export async function loadTarotData() {
     }
     return data.cards;
   } catch (error) {
-    console.error('Failed to load data/tarot.json:', error);
+    console.warn('Failed to load data/tarot.json:', error);
     return [FALLBACK_CARD];
   }
 }

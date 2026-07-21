@@ -45,14 +45,21 @@ export function renderLuckySection(luckyData) {
       <span class="lucky-item__value">${luckyData.flower}</span>
     </div>
     <div class="lucky-item lucky-item--gemstone">
-      ${luckyData.gemstoneImage
-        ? `<img class="lucky-item__thumb" src="${luckyData.gemstoneImage}" alt="${luckyData.gemstone}" loading="lazy" onerror="this.remove()">`
-        : ''}
       <span class="lucky-item__icon">💎</span>
       <span class="lucky-item__label">ကျောက်မျက်</span>
       <span class="lucky-item__value">${luckyData.gemstone}</span>
     </div>
   `;
+  if (luckyData.gemstoneImage) {
+    const gemstoneItem = grid.querySelector('.lucky-item--gemstone');
+    const thumb = document.createElement('img');
+    thumb.className = 'lucky-item__thumb';
+    thumb.src = luckyData.gemstoneImage;
+    thumb.alt = luckyData.gemstone;
+    thumb.loading = 'lazy';
+    thumb.addEventListener('error', () => thumb.remove());
+    gemstoneItem.prepend(thumb);
+  }
   section.appendChild(grid);
   return section;
 }

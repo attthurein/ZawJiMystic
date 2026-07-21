@@ -16,6 +16,22 @@ Phase 1 MVP (`.kiro/specs/zawji-mystic/tasks.md`) + High/Medium Priority report 
 
 > **မှတ်ချက်**: ဤ feature များသည် User account/history (Weekly-Monthly persistence) သို့မဟုတ် Payment gating လိုအပ်နိုင်သဖြင့် "Login မလို/Database မလို" ဟု သတ်မှတ်ထားသော Phase 1 architecture နှင့် scope ကွာဟနေသည်။ Implement လုပ်လိုပါက Login + Database layer အသစ် ဒီဇိုင်းဆွဲရန် လိုအပ်မည်။
 
+## Cloudflare Backend + Feedback Auto-Train (စဉ်းစားရန်)
+
+လက်ရှိ Cloudflare Pages တွင် static site အဖြစ်ရှိနေပြီး အောက်ပါတို့ကို Cloudflare ecosystem ဖြင့် backend ထည့်၍ feedback auto-train လုပ်နိုင်ရန်:
+
+- [ ] **Cloudflare D1 (SQLite Database)** — `feedbacks` table (lifePath, category, rating, tarot_card, prediction_version, date) + `predictions` table (lifePath, category, text, score, version)
+- [ ] **Pages Functions** — API endpoints:
+  - `POST /api/feedback` — User က 👍/👎 နှိပ်တိုင်း D1 သို့သိမ်း
+  - `GET /api/predict?lifePath=N` — Score အမြင့်ဆုံး (👍 အများဆုံး) prediction ကိုပြန်
+  - `GET /api/stats` — Admin dashboard အတွက် aggregate data
+- [ ] **Prediction.js ပြင်ဆင်** — Card တစ်ခုချင်းစီမှာ 👍/👎 button ထည့် + fetch POST /api/feedback
+- [ ] **result.js ပြင်ဆင်** — Static `predictions.json` → Dynamic `GET /api/predict` သို့ပြောင်း
+- [ ] **Cron Trigger (အပတ်စဉ်)** — D1 feedbacks scan, Life Path × Category × Version → 👍/👎 ratio တွက်, predictions.score update (auto-train)
+- [ ] **Admin Dashboard (optional)** — Simple HTML page for viewing feedback stats
+
+> **အကျိုး**: သုံးစွဲသူ feedback ပေါ်မူတည်၍ ဘယ် prediction text က အကောင်းဆုံးလဲဆိုတာ auto-select လုပ်နိုင်မည်။ Cloudflare free tier (D1 5GB, 10M reads/mo) ဖြင့် အဆင်ပြေနိုင်သည်။ သို့သော် Phase 1 "no backend" core decision ကို ပြောင်းရမည့် architecture-level scope ဖြစ်သည်။
+
 ## Backend-dependent Analytics (Full spec — user မှ 2026-07-15 တင်ပြခဲ့သော Analytics Spec)
 
 `assets/js/analytics.js` (GA4) ဖြင့် static-friendly subset (screen_view, daily_reading_generate, reading_complete, feature_view, reading_share) ကို implement ပြီးပါပြီ။ အောက်ပါ item များကတော့ **user_id persistence + database + backend API** မရှိဘဲ တွက်ချက်လို့မရသဖြင့် ကျန်ရှိနေသည်:

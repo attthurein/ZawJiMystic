@@ -349,7 +349,7 @@ function safeRender(id, renderFn) {
     const child = renderFn();
     if (child) el.appendChild(child);
   } catch (e) {
-    console.error(`Failed to render #${id}:`, e);
+    console.warn(`Failed to render #${id}:`, e);
     const err = document.createElement('p');
     err.className = 'error-msg';
     err.textContent = 'ဤအပိုင်းကို ဖတ်ရှု၍မရပါ';
@@ -455,14 +455,14 @@ async function initResultPage(userData) {
 
     showLoading(false);
   } catch (error) {
-    console.error('Failed to render result page:', error);
+    console.warn('Failed to render result page:', error);
     showLoading(false);
     showErrorBanner(true);
   }
 }
 
 window.addEventListener('error', (event) => {
-  console.error('Global error:', event.error || event.message);
+  console.warn('Global error:', event.error || event.message);
   showLoading(false);
   showErrorBanner(true);
 });
@@ -495,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
   trackEvent('screen_view', { screen_name: 'result' });
 
   initResultPage(userData).catch((error) => {
-    console.error('Failed to render result page:', error);
+    console.warn('Failed to render result page:', error);
     showErrorBanner();
   });
 });

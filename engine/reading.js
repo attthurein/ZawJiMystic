@@ -47,7 +47,7 @@ export async function getAdvice(lifePath, weekdayIndex) {
     const adviceList = data.advice?.[lpKey]?.[wdKey] || data.advice?.['1']?.['0'];
     return adviceList || DEFAULT_ADVICE;
   } catch (error) {
-    console.error('Failed to load data/advice.json:', error);
+    console.warn('Failed to load data/advice.json:', error);
     return DEFAULT_ADVICE;
   }
 }
@@ -62,7 +62,7 @@ export async function getQuote(lifePath, weekdayIndex) {
     const index = (lifePath + weekdayIndex) % quotes.length;
     return quotes[index];
   } catch (error) {
-    console.error('Failed to load data/quotes.json:', error);
+    console.warn('Failed to load data/quotes.json:', error);
     return DEFAULT_QUOTE;
   }
 }
@@ -100,7 +100,7 @@ export async function getCategoryPredictions(lifePath, tarotCard) {
     const data = await response.json();
     lifePathPredictions = data.life_path_predictions?.[String(lifePath)] || DEFAULT_PREDICTIONS;
   } catch (error) {
-    console.error('Failed to load data/predictions.json:', error);
+    console.warn('Failed to load data/predictions.json:', error);
     lifePathPredictions = DEFAULT_PREDICTIONS;
   }
 
@@ -126,7 +126,7 @@ export async function getActivities(personalDay) {
     const activities = data.personal_day_activities?.[String(personalDay)];
     return activities || DEFAULT_ACTIVITIES;
   } catch (error) {
-    console.error('Failed to load data/activities.json:', error);
+    console.warn('Failed to load data/activities.json:', error);
     return { ...DEFAULT_ACTIVITIES };
   }
 }
@@ -144,7 +144,7 @@ export async function getSummary(lifePath, overallScore) {
 
     return { theme, mood, energy };
   } catch (error) {
-    console.error('Failed to load data/themes.json:', error);
+    console.warn('Failed to load data/themes.json:', error);
     return { ...DEFAULT_SUMMARY };
   }
 }

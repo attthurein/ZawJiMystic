@@ -1,10 +1,4 @@
 {
-  "score_weights": {
-    "life_path": 0.35,
-    "today_number": 0.25,
-    "tarot": 0.25,
-    "mahabote": 0.15
-  },
   "life_path_scores": {
     "1": {
       "love": 3,
@@ -175,22 +169,6 @@
       "money": 0,
       "health": 1,
       "luck": 1
-    }
-  },
-  "tarot_base_scores": {
-    "major": {
-      "love": 1,
-      "career": 1,
-      "money": 1,
-      "health": 1,
-      "luck": 1
-    },
-    "minor": {
-      "love": 0,
-      "career": 0,
-      "money": 0,
-      "health": 0,
-      "luck": 0
     }
   },
   "mahabote_modifier": {

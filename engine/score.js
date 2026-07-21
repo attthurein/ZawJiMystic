@@ -37,7 +37,7 @@ export async function calculateScores(lifePath, todayNumber, tarotCard, mahabote
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     numerologyData = await response.json();
   } catch (error) {
-    console.error('Failed to load data/numerology.json:', error);
+    console.warn('Failed to load data/numerology.json:', error);
     return { ...DEFAULT_SCORES };
   }
 
@@ -60,7 +60,7 @@ export async function calculateScores(lifePath, todayNumber, tarotCard, mahabote
     }
     return scores;
   } catch (error) {
-    console.error('Score calculation error:', error);
+    console.warn('Score calculation error:', error);
     return { ...DEFAULT_SCORES };
   }
 }

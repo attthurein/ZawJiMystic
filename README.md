@@ -90,7 +90,6 @@ PENDING.md   Future scope and backend-dependent items
 - `data/predictions.json`: Love, career, money, health predictions by life path
 - `data/activities.json`: Good-for-today and avoid lists by personal day
 - `data/themes.json`: Summary themes, mood labels, and energy labels
-- `data/colors.json`: Color metadata used by the app data set
 
 ## Privacy and Security
 

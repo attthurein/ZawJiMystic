@@ -57,7 +57,7 @@ export async function getAstrologyData(weekdayIndex) {
       gemstoneImage: entry.gemstone_image,
     };
   } catch (error) {
-    console.error('Failed to load data/astrology.json:', error);
+    console.warn('Failed to load data/astrology.json:', error);
     return DEFAULT_ASTROLOGY;
   }
 }
